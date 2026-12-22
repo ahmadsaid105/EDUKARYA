@@ -56,7 +56,7 @@ label{display:block;font-weight:800;font-size:14px;margin:10px 0 3px}label.chk{d
 <body>
 <div id="app"><p style="padding:40px;text-align:center">Memuat EDU KARYA…</p></div>
 <div id="modal"></div><div id="toast" aria-live="polite"></div>
-<script src="config.js"></script>
+<script>window.EK_CONFIG={url:'https://zupekuhwtaofhevssyfn.supabase.co',key:'sb_publishable_Snj4ZfLoR8qsOCfJjWVZPQ_z_g6MXvF'};</script>
 <script>
 /* Bank misi Kelas 4 (Fase B).
    Format: Kartu|Jenis|Pertanyaan|Kunci|Tantangan|Indikator
@@ -1262,14 +1262,26 @@ ACT.joinSession = () => {
   /* ---------- masuk ---------- */
   const offlineGuru = Guru.render.bind(Guru);
   Guru.render = page => ready || !isTeacher() ? offlineGuru(page) : '<div class="wrap"><p>Mengambil data dari server…</p></div>';
-  Guru.login = () => `<div class="wrap" style="max-width:460px"><div class="card"><h2>Masuk sebagai Guru</h2><label>Email<input id="g-email" type="email" data-draft="g-email"></label><label>Kata sandi<input id="g-pw" type="password" data-draft="g-pw"></label><p><button data-act="gLogin">Masuk</button></p><p class="mut">Akun guru dibuat oleh pengelola di Supabase.</p></div></div>`;
+  Guru.login = () => `<div class="wrap" style="max-width:460px"><div class="card"><h2>Masuk sebagai Guru</h2><label>Email<input id="g-email" type="email" data-draft="g-email"></label><label>Kata sandi<input id="g-pw" type="password" data-draft="g-pw"></label><p><button data-act="gLogin">Masuk</button></p><p class="mut">Akun guru dibuat oleh pengelola di Supabase.</p><p id="cek" class="note">Memeriksa koneksi server…</p></div></div>`;
   ACT.gLogin = async () => {
     try { keep(await api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: val('g-email'), password: val('g-pw') } })); }
-    catch (e) { return UI.toast(e.status === 400 ? 'Email atau kata sandi salah.' : 'Tidak bisa menghubungi server. Periksa config.js dan internet.'); }
+    catch (e) {
+      const why = /not.confirmed/i.test(e.message) ? 'Email belum dikonfirmasi. Di Supabase, buat ulang user dengan Auto Confirm User.' : /rate.limit/i.test(e.message) ? 'Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.' : e.status === 400 ? 'Email atau kata sandi salah (pakai akun dari Authentication > Users).' : e.status ? 'Server menolak (kode ' + e.status + ').' : 'Server tidak bisa dihubungi. Periksa internet.';
+      return UI.toast(why);
+    }
     UI.clear('g-'); ready = false; sent.clear(); codes.clear(); Session.set({ role: 'guru' });
     if (App.route()[0] === 'guru' || App.route()[0] === 'papan') App.render(); else App.go('guru-dash');
     sync();
   };
+  let health = '';
+  async function check() {
+    try { await rpc('ek_join', { p_class: '-', p_code: '-' }); health = '🟢 Server siap: alamat, kunci, dan supabase.sql sudah benar.'; }
+    catch (e) { health = e.status === 404 ? '🔴 Server tersambung, tetapi supabase.sql belum dijalankan di SQL Editor.' : e.status === 401 || e.status === 403 ? '🔴 Kunci ditolak. Periksa kunci publishable, atau jalankan ulang supabase.sql.' : '🔴 Server tidak bisa dihubungi (periksa internet, atau proyek Supabase sedang dijeda).'; }
+    show();
+  }
+  const show = () => { const el = document.getElementById('cek'); if (el && health) el.textContent = health; };
+  new MutationObserver(() => { const el = document.getElementById('cek'); if (el && health && el.textContent !== health) show(); }).observe(document.getElementById('app'), { childList: true, subtree: true });
+  check();
   const token = () => { const a = new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); };
   let found = null;
   Siswa.login = () => `<div class="wrap" style="max-width:480px"><div class="card"><h2>Halo, Petualang! 🧭</h2><p class="mut">Kami hanya memakai nama panggilanmu.</p>
