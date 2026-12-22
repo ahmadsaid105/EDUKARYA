@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EDU KARYA – 20 Tiles</title>
+<meta name="claude:search" content="EDU KARYA 20 Tiles Learning Mission Adventure: media belajar ular tangga digital untuk SD kelas 4-6. Ada portal guru (kelas, sesi, penilaian, analisis, laporan) dan portal siswa (dadu, pion, Think dan Action Mission).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;--ink:#25304a;--mut:#667089;--bg:#f7f6ff;--card:#fff;--line:#e4e3f3;--pri:#4b55c4;--ppkn:#2f6fd0;--mat:#e2761b;--bin:#8250c4;--ipas:#2f9360;--ok:#2f9360;--warn:#b86a00;--bad:#c2404a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.2;margin:.2em 0 .5em}
+a{color:var(--pri)}button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{border:0;border-radius:12px;padding:9px 16px;background:var(--pri);color:#fff;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+button.sec{background:#e9e9fb;color:var(--pri)}button.bad{background:#fdecee;color:var(--bad)}button.ok{background:var(--ok)}button.sm{padding:4px 10px;font-size:14px;border-radius:8px}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #f2b63d;outline-offset:2px}
+input,select,textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff}
+input[type=checkbox],input[type=radio]{width:auto;margin-right:8px}
+label{display:block;font-weight:800;font-size:14px;margin:10px 0 3px}label.chk{display:flex;align-items:center;font-weight:600}
+.wrap{max-width:1140px;margin:0 auto;padding:16px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;background:#fff;border-bottom:2px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font:700 20px Fredoka,sans-serif;color:var(--ink);text-decoration:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.grid>.card{margin:0}.grid{margin-bottom:14px}
+.stat b{display:block;font:700 30px Fredoka,sans-serif}.mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.end{align-items:flex-end}.row>div.f{flex:1;min-width:150px}
+.tag{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800;background:#eceefb;margin:2px}
+.tag.ok{background:#e2f4ea;color:#1f6b44}.tag.warn{background:#fff0d6;color:#8a5000}.tag.bad{background:#fdecee;color:var(--bad)}
+.ppkn{--sub:var(--ppkn)}.mat{--sub:var(--mat)}.bin{--sub:var(--bin)}.ipas{--sub:var(--ipas)}
+.subtag{background:var(--sub);color:#fff}
+.note{background:#fff6de;border:2px solid #f3dc9b;border-radius:12px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:16px;max-width:1280px;margin:0 auto;padding:16px}
+.side a{display:block;padding:9px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px}.side a.on{background:var(--pri);color:#fff}
+.layout>main{min-width:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-family:Fredoka,sans-serif;font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(90px,170px) 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:14px}.bar i{display:block;height:14px;background:#eceefb;border-radius:9px;overflow:hidden}.bar i b{display:block;height:100%;background:var(--sub,var(--pri))}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:28px 0}.hero h1{font-size:clamp(36px,6vw,60px);margin:0}.hero svg{width:100%;height:auto}
+.play{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:14px;align-items:start}
+.board{position:relative;aspect-ratio:5/4;width:100%;border-radius:18px;overflow:hidden;border:4px solid #fff;box-shadow:0 6px 24px #4b55c426;background:#fff}
+.tile{position:absolute;width:20%;height:25%;border:2px solid #fff;display:flex;flex-direction:column;justify-content:space-between;padding:4px 6px;font-weight:800;font-size:clamp(11px,1.6vw,16px)}
+.tile .ic{align-self:flex-end;font-size:clamp(14px,2.6vw,28px)}.z0{background:#dcebff}.z1{background:#ffe7cc}.z2{background:#eddfff}.z3{background:#d8f2e2}
+.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.pawn{position:absolute;width:7.5%;aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #0005;color:#fff;display:grid;place-items:center;font-weight:800;font-size:clamp(9px,1.5vw,15px);transition:left .28s,top .28s;z-index:2}
+.pawn.turn{animation:hop 1s infinite}@keyframes hop{50%{transform:translateY(-6px)}}
+.dice{font-size:64px;line-height:1;text-align:center}.roll .dice{animation:spin .25s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.mission{border-color:var(--sub);border-width:3px}
+.opt{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:600;cursor:pointer}
+#modal .back{position:fixed;inset:0;background:#25304a88;display:grid;place-items:center;padding:14px;z-index:20}#modal .card{max-width:640px;width:100%;max-height:90vh;overflow:auto;margin:0}
+#toast{position:fixed;right:14px;bottom:14px;z-index:30;max-width:min(360px,90vw)}#toast div{background:var(--ink);color:#fff;padding:10px 14px;border-radius:12px;margin-top:8px;font-weight:600}
+@media(max-width:820px){.layout,.hero,.play{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px}.side a{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tile span:first-child{position:relative;z-index:1;align-self:flex-start;background:#ffffffe0;border-radius:8px;padding:0 6px}
+.board svg{opacity:.7}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:40px;text-align:center">Memuat EDU KARYA…</p></div>
+<div id="modal"></div><div id="toast" aria-live="polite"></div>
+<script src="config.js"></script>
+<script>
+/* Bank misi Kelas 4 (Fase B).
+   Format: Kartu|Jenis|Pertanyaan|Kunci|Tantangan|Indikator
+   Kartu: A=Action, C=Creative, T=Team, S=Surprise
+   Jenis: P=pilihan ganda (kunci: jawaban benar pertama, dipisah ;)
+          I=isian singkat (variasi jawaban dipisah ;)
+          U=uraian (kunci = panduan untuk guru, dinilai guru) */
+window.EK_BANK = window.EK_BANK || {};
+EK_BANK["4-ppkn"] = {
+"Pancasila di Sekitarku": [
+"A|P|Lambang sila pertama Pancasila adalah ...|Bintang;Rantai;Pohon beringin;Padi dan kapas|Praktikkan cara bersikap menghormati teman yang sedang berdoa.|Menunjukkan sikap tenang dan menghargai.",
+"C|I|Pohon beringin melambangkan sila ke berapa? (tulis angkanya)|3;tiga;ketiga|Gambar pohon beringin lalu tulis satu contoh persatuan di kelasmu pada daunnya.|Gambar sesuai lambang dan contoh persatuan tepat.",
+"T|P|Memilih ketua kelas dengan berdiskusi dan menghargai pendapat mencerminkan sila ke ...|Empat;Satu;Dua;Lima|Bersama teman, lakukan musyawarah singkat menentukan permainan saat istirahat.|Setiap anggota mendapat giliran bicara dan hasil disepakati.",
+"S|U|Temanmu terjatuh dan bukunya berserakan. Sikap apa yang sesuai sila kedua? Jelaskan.|Menolong tanpa membedakan teman; bentuk kemanusiaan yang adil dan beradab.|Peragakan bersama cara menolong teman dengan santun.|Peragaan menunjukkan empati dan kalimat yang sopan.",
+"A|P|Membagi tugas piket secara adil merupakan pengamalan sila ...|Kelima;Pertama;Ketiga;Keempat|Susun jadwal piket adil untuk 6 orang dalam 3 hari.|Setiap hari mendapat jumlah petugas yang sama."
+],
+"Aturan dan Norma": [
+"A|P|Aturan dibuat agar ...|Kehidupan bersama tertib dan aman;Semua orang melakukan hal yang sama;Ketua kelas mudah memberi hukuman;Setiap anak bebas memilih kegiatan|Sebutkan dan peragakan dua aturan di perpustakaan.|Aturan yang disebutkan sesuai tempatnya.",
+"C|I|Kesepakatan yang dibuat bersama di dalam kelas disebut ... kelas.|aturan;tata tertib;kesepakatan|Buat poster kecil berisi satu kesepakatan kelas dengan gambar.|Pesan poster jelas, positif, dan mudah dipahami.",
+"T|U|Mengapa antre di kantin itu penting?|Agar tertib, adil, dan tidak saling mendorong.|Bermain peran antre di kantin bersama kelompok.|Semua anggota antre tertib dan menunggu giliran.",
+"S|P|Di rumah, aturan biasanya dibuat bersama oleh ...|Anggota keluarga;Tetangga;Pedagang;Pengendara|Ceritakan satu aturan di rumahmu dan alasannya.|Menjelaskan aturan beserta manfaatnya.",
+"A|U|Budi membuang bungkus jajan di laci meja. Apa akibatnya dan apa yang sebaiknya ia lakukan?|Kelas kotor, bau, ada semut; membuang ke tempat sampah dan membersihkan laci.|Periksa sekitar tempat dudukmu lalu rapikan selama satu menit.|Area sekitar menjadi bersih dan sampah dibuang benar."
+],
+"Hak dan Kewajiban": [
+"A|P|Sesuatu yang harus dilakukan dengan tanggung jawab disebut ...|Kewajiban;Hak;Hadiah;Hobi|Sebutkan tiga kewajibanmu sebagai siswa sambil menghitung jari.|Tiga kewajiban disebutkan dengan tepat.",
+"T|P|Manakah yang merupakan hak anak di sekolah?|Mendapatkan pelajaran;Menyapu kelas;Mematuhi tata tertib;Mengerjakan tugas|Berpasangan, buat masing-masing satu contoh hak dan kewajiban.|Pasangan dapat membedakan hak dan kewajiban.",
+"C|U|Apa yang terjadi jika semua orang hanya menuntut hak tanpa menjalankan kewajiban?|Muncul ketidakadilan, pertengkaran, lingkungan tidak terurus.|Gambar komik 2 kotak tentang hak dan kewajiban yang seimbang.|Komik menunjukkan hubungan hak dan kewajiban.",
+"S|I|Merawat tanaman di halaman sekolah termasuk hak atau kewajiban?|kewajiban|Amati tanaman di sekitar kelas dan sebutkan satu perawatan yang dibutuhkan.|Saran perawatan sesuai kondisi tanaman.",
+"A|U|Adikmu sedang belajar, kamu ingin menyetel musik keras. Bagaimana sikapmu? Jelaskan.|Menghargai hak adik belajar; mengecilkan suara atau memakai waktu lain.|Peragakan cara meminta izin dengan bahasa santun.|Kalimat izin sopan dan menghargai orang lain."
+],
+"Keberagaman dan Gotong Royong": [
+"A|P|Semboyan Bhinneka Tunggal Ika berarti ...|Berbeda-beda tetapi tetap satu;Bersatu kita kaya;Sama suku sama bahasa;Maju bersama teknologi|Ucapkan semboyan itu lalu beri satu contoh penerapannya di kelas.|Contoh menunjukkan persatuan dalam perbedaan.",
+"C|P|Rumah Gadang berasal dari daerah ...|Sumatera Barat;Papua;Bali;Kalimantan Barat|Gambar rumah adat daerahmu dan sebutkan satu cirinya.|Gambar dan ciri rumah adat sesuai.",
+"T|U|Temanmu memakai bahasa daerah yang berbeda dan diejek. Apa yang kamu lakukan?|Membela dengan santun, mengajak menghargai, melapor ke guru bila berlanjut.|Saling ajarkan satu sapaan dalam bahasa daerah.|Anggota mencoba sapaan dengan sikap menghargai.",
+"S|I|Bekerja bersama-sama secara sukarela untuk kepentingan bersama disebut gotong ...|royong;gotong royong|Lakukan aksi gotong royong mini: rapikan pojok baca bersama.|Pekerjaan dibagi dan selesai bersama.",
+"A|U|Sebutkan satu kegiatan gotong royong di lingkunganmu dan manfaatnya.|Contoh: kerja bakti; lingkungan bersih dan warga akrab.|Wawancarai satu teman tentang gotong royong di tempat tinggalnya, lalu sampaikan.|Hasil wawancara disampaikan runtut dan benar."
+]};
+EK_BANK["4-mat"] = {
+"Bilangan Cacah": [
+"A|P|Nilai tempat angka 7 pada bilangan 3.724 adalah ...|Ratusan;Ribuan;Puluhan;Satuan|Susun angka 2, 5, 8, 1 menjadi bilangan terbesar lalu bacakan.|Bilangan 8.521 tersusun dan terbaca benar.",
+"A|I|Hasil dari 2.450 + 1.375 adalah ...|3825;3.825|Tunjukkan cara menghitungnya dengan cara bersusun.|Langkah bersusun rapi dan nilai tempat lurus.",
+"C|I|Ada 6 kotak, tiap kotak berisi 24 pensil. Berapa pensil seluruhnya?|144|Gambar model perkalian itu dengan kelompok atau tabel.|Gambar menunjukkan 6 kelompok berisi 24.",
+"T|I|96 buku dibagikan sama banyak ke 8 rak. Berapa buku tiap rak?|12|Bagikan 24 benda kecil ke 4 teman secara adil dan jelaskan.|Setiap teman menerima 6 benda.",
+"S|U|Ibu membawa Rp20.000. Ia membeli 2 roti @Rp4.500 dan 1 susu Rp6.000. Cukupkah? Jelaskan sisanya.|Total Rp15.000; cukup, sisa Rp5.000.|Bermain peran penjual dan pembeli dengan soal tersebut.|Total dan kembalian dihitung benar."
+],
+"Pecahan": [
+"A|P|Pecahan yang senilai dengan 1/2 adalah ...|2/4;2/3;1/4;3/5|Lipat kertas untuk membuktikan 1/2 = 2/4.|Lipatan menunjukkan luas yang sama.",
+"C|P|Manakah yang lebih besar?|3/4;1/4;2/4;Semua sama|Gambar dua pizza untuk membandingkan 3/4 dan 1/4.|Potongan sama besar dan arsiran tepat.",
+"A|I|Hasil 2/7 + 3/7 = ... (tulis a/b)|5/7|Peragakan penjumlahan itu dengan 7 benda atau kotak.|Peragaan menunjukkan 5 dari 7 bagian.",
+"T|U|Rani makan 2/8 kue, Dodi makan 1/4 kue yang sama ukurannya. Siapa lebih banyak? Jelaskan.|Sama banyak karena 2/8 = 1/4.|Diskusikan lalu buktikan dengan gambar.|Kelompok menunjukkan kedua pecahan senilai.",
+"S|I|Ubah 1/2 menjadi bentuk desimal.|0,5;0.5|Tunjukkan benda di kelas yang dapat dibagi dua sama besar.|Benda dan cara membaginya masuk akal."
+],
+"Keliling dan Luas": [
+"A|I|Keliling persegi dengan sisi 6 cm adalah ... cm|24;24 cm|Ukur keliling sampul bukumu memakai penggaris.|Keempat sisi diukur dan dijumlahkan benar.",
+"A|I|Luas persegi panjang 8 cm x 5 cm adalah ... cm persegi|40|Gambar persegi panjang itu pada kertas berpetak.|Jumlah petak sesuai luas 40.",
+"C|U|Apa perbedaan keliling dan luas? Beri contoh.|Keliling = panjang tepi; luas = besar daerah di dalam bidang.|Rancang dua bentuk berbeda dengan luas 12 petak.|Kedua bentuk tepat 12 petak.",
+"T|I|1 meter sama dengan ... sentimeter.|100|Ukur panjang meja bersama teman, tulis dalam cm.|Alat ukur dimulai dari nol dan hasil wajar.",
+"S|U|Pak Tono ingin memagari kebun 10 m x 4 m. Berapa panjang pagar yang dibutuhkan dan mengapa memakai keliling?|28 m; pagar mengelilingi tepi kebun.|Tandai denah kebun di lantai dengan tali atau buku.|Denah menunjukkan sisi panjang dan lebar dengan benar."
+],
+"Bangun Datar dan Data": [
+"A|P|Bangun yang memiliki tiga sisi disebut ...|Segitiga;Persegi;Lingkaran;Trapesium|Cari tiga benda berbentuk bangun datar di kelas.|Tiap benda disebut dengan nama bangun yang tepat.",
+"C|I|Persegi panjang mempunyai berapa sudut siku-siku?|4;empat|Buat gambar rumah hanya dari bangun datar dan sebutkan namanya.|Minimal tiga jenis bangun dengan nama benar.",
+"T|P|Data buah kesukaan: apel 5, jeruk 8, mangga 12, pisang 6. Yang paling banyak dipilih adalah ...|Mangga;Jeruk;Pisang;Apel|Kumpulkan data warna kesukaan 6 teman dan buat turus.|Jumlah turus sama dengan jumlah responden.",
+"S|I|Dari data apel 5, jeruk 8, mangga 12, pisang 6, berapa jumlah seluruh siswa?|31|Ubah data tersebut menjadi diagram gambar sederhana.|Banyak simbol sesuai data.",
+"A|U|Mengapa data lebih mudah dibaca jika disajikan dalam diagram?|Perbandingan terlihat cepat, rapi, dan jelas.|Jelaskan diagrammu kepada teman dalam 30 detik.|Penjelasan menyebut data terbanyak dan tersedikit."
+]};
+EK_BANK["4-bin"] = {
+"Menyimak dan Gagasan Pokok": [
+"A|P|Gagasan pokok adalah ...|Ide utama yang dibahas dalam paragraf;Kalimat pertama di setiap paragraf;Contoh yang mendukung isi paragraf;Judul yang ditulis di atas bacaan|Dengarkan teman membaca 3 kalimat, lalu sebutkan gagasan utamanya.|Gagasan utama sesuai isi bacaan.",
+"T|U|'Sampah plastik sulit terurai. Plastik dapat mencemari tanah dan sungai. Kita perlu menguranginya.' Apa gagasan pokoknya?|Sampah plastik mencemari lingkungan sehingga perlu dikurangi.|Diskusikan dua cara mengurangi plastik di sekolah.|Dua cara realistis disepakati.",
+"A|P|Pertanyaan yang menanyakan tempat diawali kata ...|Di mana;Siapa;Kapan;Mengapa|Buat tiga pertanyaan untuk temanmu tentang kegiatan paginya.|Kata tanya digunakan sesuai tujuan.",
+"C|I|Kalimat penjelas berfungsi menjelaskan gagasan ...|pokok;utama|Tambahkan dua kalimat penjelas untuk 'Sekolahku sangat asri.'|Kalimat penjelas mendukung gagasan.",
+"S|U|Simak: 'Lala menanam cabai. Ia menyiramnya tiap pagi. Sebulan kemudian cabai berbunga.' Mengapa cabai bisa tumbuh baik?|Karena Lala rutin menyiram dan merawatnya.|Ceritakan kembali dengan urutan yang benar.|Urutan peristiwa lengkap dan runtut."
+],
+"Kosakata dan Makna": [
+"A|P|Lawan kata 'rajin' adalah ...|Malas;Giat;Tekun;Pandai|Peragakan kata sifat tanpa suara, temanmu menebak.|Peragaan sesuai makna kata.",
+"A|P|Sinonim kata 'gembira' adalah ...|Senang;Sedih;Marah;Takut|Gunakan kata 'gembira' dan sinonimnya dalam dua kalimat lisan.|Kedua kalimat bermakna jelas.",
+"C|I|Kata dasar dari 'membacakan' adalah ...|baca|Buat tiga kata baru dari kata dasar 'tulis'.|Kata berimbuhan benar dan bermakna.",
+"T|P|Kata 'bunga' pada 'bunga desa' bermakna ...|Gadis yang menjadi kebanggaan desa;Tanaman di taman desa;Uang simpanan;Pupuk tanaman|Cari bersama satu ungkapan lain dan artinya.|Ungkapan dan artinya tepat.",
+"S|I|Urutkan menurut abjad, kata pertama dari: sawah, gunung, laut, hutan.|gunung|Susun nama 5 teman menurut abjad.|Urutan alfabetis benar."
+],
+"Kalimat dan Tanda Baca": [
+"A|P|Kalimat transitif adalah kalimat yang ...|Memerlukan objek;Tidak memerlukan objek;Selalu diakhiri keterangan;Tidak memiliki predikat|Peragakan satu kalimat transitif, teman menyebut objeknya.|Objek teridentifikasi dengan benar.",
+"T|I|Pada 'Ayah membaca koran', kata yang menjadi objek adalah ...|koran|Berantai menyusun tiga kalimat berpola S-P-O.|Setiap kalimat memiliki S, P, O.",
+"A|P|Kalimat intransitif yang tepat adalah ...|Adik menangis.;Ibu memasak nasi.;Andi menendang bola.;Siti menulis surat.|Ucapkan tiga kalimat intransitif sambil memperagakannya.|Kalimat tidak memerlukan objek.",
+"C|P|Tanda baca di akhir kalimat tanya adalah ...|Tanda tanya (?);Titik (.);Koma (,);Tanda seru (!)|Buat percakapan 4 baris dengan tanda baca lengkap.|Huruf kapital dan tanda baca tepat.",
+"S|U|Perbaiki dan jelaskan: 'ibu membeli apel jeruk dan mangga'|Ibu membeli apel, jeruk, dan mangga. Huruf kapital, koma rincian, titik.|Bacakan kalimat yang sudah benar dengan jeda yang tepat.|Jeda koma dan intonasi sesuai."
+],
+"Menulis dan Berbicara": [
+"A|P|Ucapan yang tepat saat meminta bantuan adalah ...|Tolong, bolehkah kamu membantuku?;Cepat bantu!;Ambilkan itu!;Kamu harus bantu.|Peragakan meminta bantuan dan berterima kasih.|Santun, jelas, dan kontak mata baik.",
+"C|U|Tulis satu kalimat ajakan untuk rajin membaca.|Contoh: Ayo, membaca setiap hari agar wawasan luas!|Buat slogan bergambar bertema membaca.|Slogan persuasif dan menarik.",
+"T|P|Dalam diskusi, saat teman berbicara kita sebaiknya ...|Mendengarkan dengan saksama;Memotong pembicaraan;Mengobrol sendiri;Menertawakan|Diskusikan buku favorit, tiap orang memberi satu tanggapan.|Tanggapan relevan dan menghargai.",
+"S|U|Ceritakan pengalaman paling berkesanmu di sekolah dalam 3 kalimat.|Cerita runtut: kapan, apa yang terjadi, perasaan.|Sampaikan ceritamu di depan teman.|Suara jelas dan percaya diri.",
+"A|I|Surat atau pesan selalu ditujukan kepada seseorang. Orang yang menerimanya disebut ...|penerima|Tulis pesan singkat berisi ucapan terima kasih untuk seseorang di sekolah.|Ada penerima, isi, dan nama pengirim."
+]};
+EK_BANK["4-ipas"] = {
+"Tumbuhan dan Fungsinya": [
+"A|P|Bagian tumbuhan yang menyerap air dari tanah adalah ...|Akar;Daun;Bunga;Buah|Gambar tumbuhan dan beri label bagian-bagiannya.|Minimal empat bagian berlabel benar.",
+"T|P|Fotosintesis terutama terjadi di ...|Daun;Akar;Biji;Kulit buah|Amati daun dua tanaman dan bandingkan bentuknya.|Menyebut persamaan dan perbedaan.",
+"A|I|Gas yang dihasilkan fotosintesis dan kita hirup adalah ...|oksigen;o2|Peragakan alur fotosintesis: cahaya, air, gas, makanan.|Urutan bahan dan hasil benar.",
+"C|U|Apa yang terjadi pada tanaman yang lama disimpan di tempat gelap? Mengapa?|Menguning dan lemah karena tidak dapat berfotosintesis tanpa cahaya.|Rancang percobaan sederhana untuk membuktikannya.|Ada dua tanaman pembanding dengan satu perbedaan.",
+"S|P|Alat perkembangbiakan pada tumbuhan berbunga adalah ...|Bunga;Akar;Batang;Daun|Sebutkan 3 hewan yang membantu penyerbukan dan tirukan geraknya.|Hewan penyerbuk disebut tepat."
+],
+"Wujud Zat dan Perubahannya": [
+"A|P|Es batu yang menjadi air mengalami ...|Mencair;Membeku;Menguap;Mengembun|Peragakan gerak partikel es dan air bersama.|Partikel padat rapat, cair lebih bebas.",
+"A|P|Benda yang bentuknya mengikuti wadah adalah ...|Air;Batu;Penghapus;Penggaris|Kelompokkan 6 benda di kelas menurut padat, cair, gas.|Pengelompokan tepat beserta alasan.",
+"T|I|Perubahan uap air menjadi titik air disebut ...|mengembun;pengembunan|Amati botol berisi air dingin lalu catat yang terjadi.|Pengamatan dicatat jujur dan jelas.",
+"C|U|Mengapa pakaian basah menjadi kering saat dijemur?|Air menguap karena panas matahari dan angin.|Gambar proses pakaian mengering.|Gambar menunjukkan penguapan.",
+"S|I|Lilin cair yang menjadi keras kembali mengalami ...|membeku;pembekuan|Sebutkan dua contoh membeku di rumah.|Dua contoh benar."
+],
+"Gaya di Sekitar Kita": [
+"A|P|Tarikan atau dorongan disebut ...|Gaya;Energi bunyi;Massa;Suhu|Peragakan satu dorongan dan satu tarikan.|Dapat membedakan keduanya.",
+"T|P|Gaya yang membuat buah jatuh ke tanah adalah gaya ...|Gravitasi;Magnet;Pegas;Listrik|Jatuhkan kertas lembaran dan kertas diremas, bandingkan.|Menjelaskan pengaruh udara pada lembaran.",
+"A|P|Gaya gesek terjadi ketika ...|Dua permukaan saling bersentuhan;Magnet berjauhan;Benda melayang tanpa udara;Lampu menyala|Dorong penghapus di meja dan lantai, bandingkan.|Menyimpulkan pengaruh permukaan.",
+"C|I|Benda yang dapat ditarik magnet: paku besi, karet, atau kayu?|paku besi;paku;besi|Rancang permainan sederhana memakai magnet.|Permainan memanfaatkan gaya magnet.",
+"S|U|Mengapa sol sepatu dibuat bergerigi?|Memperbesar gaya gesek agar tidak licin.|Amati alas sepatumu dan jelaskan fungsinya.|Mengaitkan bentuk sol dengan gesekan."
+],
+"Energi dan Lingkungan": [
+"A|P|Sumber energi terbesar bagi Bumi adalah ...|Matahari;Baterai;Bensin;Lilin|Sebutkan 4 kegunaan matahari sambil bergantian.|Empat kegunaan tepat.",
+"T|P|Kipas angin mengubah energi listrik terutama menjadi energi ...|Gerak;Cahaya;Kimia;Nuklir|Cari tiga alat di sekolah dan tentukan perubahan energinya.|Perubahan energi tiap alat benar.",
+"C|I|Energi dari angin dan air termasuk energi ... (dapat/tidak dapat) diperbarui.|dapat;dapat diperbarui|Buat kincir kertas atau gambar rancangannya.|Rancangan menunjukkan baling-baling dan poros.",
+"A|U|Sebutkan dua cara menghemat energi di kelas dan alasannya.|Mematikan lampu/kipas saat tidak dipakai; membuka jendela.|Lakukan cek hemat energi di kelasmu.|Temuan dan tindakan sesuai.",
+"S|U|Selokan dekat sekolah tersumbat sampah. Apa dampaknya dan solusimu?|Banjir, bau, penyakit; kerja bakti dan tempat sampah.|Diskusikan rencana aksi: siapa, kapan, apa.|Rencana jelas dan bisa dilakukan."
+]};
+
+</script><script>
+/* Bank misi Kelas 5 (Fase C). Format sama dengan data4.js */
+EK_BANK["5-ppkn"] = {
+"Nilai-Nilai Pancasila": [
+"A|P|Pancasila disahkan sebagai dasar negara pada tanggal ...|18 Agustus 1945;1 Juni 1945;17 Agustus 1945;28 Oktober 1928|Buat garis waktu singkat: 1 Juni, 22 Juni, 18 Agustus 1945.|Urutan peristiwa dan keterangannya benar.",
+"C|I|Tokoh yang menyampaikan pidato tentang dasar negara pada 1 Juni 1945 adalah Ir. ...|soekarno;sukarno;ir soekarno|Perankan penyampaian gagasan dasar negara dengan bahasamu sendiri.|Penyampaian jelas dan menghargai sejarah.",
+"T|P|Lambang sila kedua Pancasila adalah ...|Rantai emas;Kepala banteng;Bintang;Padi dan kapas|Diskusikan mengapa mata rantai saling bersambung, lalu buat rantai kertas bertuliskan sikap baik.|Tiap mata rantai berisi sikap kemanusiaan.",
+"S|U|Ada siswa baru yang belum punya teman. Tindakan apa yang sesuai nilai Pancasila dan sila mana?|Menyapa dan mengajak bergabung; sila kedua dan ketiga.|Peragakan cara menyambut siswa baru.|Sambutan ramah dan melibatkan teman.",
+"A|U|Bagaimana kelima sila saling berkaitan? Beri satu contoh kegiatan yang mencerminkan minimal dua sila.|Contoh: kerja bakti = persatuan dan keadilan; rapat warga = musyawarah.|Buat peta pikiran kegiatan tersebut dan silanya.|Hubungan kegiatan dan sila tepat."
+],
+"Norma, Hak, dan Kewajiban": [
+"A|P|Norma yang bersumber dari ajaran Tuhan disebut norma ...|Agama;Kesopanan;Hukum;Kebiasaan pasar|Sebutkan empat jenis norma dan beri satu contoh masing-masing.|Contoh sesuai jenis norma.",
+"T|P|Menerobos lampu merah melanggar norma ...|Hukum;Kesopanan saja;Permainan;Bahasa|Bermain peran menjadi pejalan kaki dan pengendara yang taat.|Peran menunjukkan tertib lalu lintas.",
+"C|I|Norma yang berkaitan dengan tata krama dalam pergaulan disebut norma ...|kesopanan;sopan santun|Buat komik pendek tentang kesopanan kepada orang yang lebih tua.|Komik menampilkan sikap dan akibat baik.",
+"A|U|Jelaskan hubungan hak mendapat lingkungan bersih dengan kewajibanmu.|Hak terpenuhi jika semua menjalankan kewajiban menjaga kebersihan.|Rancang satu aksi kebersihan untuk satu minggu.|Aksi spesifik, terjadwal, dan realistis.",
+"S|U|Ketua kelompok memberi semua tugas berat kepada satu orang. Adilkah? Apa saranmu?|Tidak adil; tugas dibagi sesuai kemampuan lewat musyawarah.|Simulasikan pembagian tugas kelompok yang adil.|Setiap anggota punya peran."
+],
+"Keragaman Budaya Indonesia": [
+"A|P|Tari Saman berasal dari ...|Aceh;Jawa Barat;Maluku;Sulawesi Selatan|Coba tepuk berirama kompak seperti tari kelompok.|Kompak dan saling memperhatikan.",
+"A|P|Alat musik angklung berasal dari daerah ... dan terbuat dari bambu.|Jawa Barat;Papua;Sumatera Utara;Nusa Tenggara Timur|Ciptakan irama sederhana dengan benda sekitar.|Irama dimainkan bersama secara teratur.",
+"C|I|Senjata atau pusaka tradisional khas Jawa yang berkelok disebut ...|keris|Buat brosur mini satu budaya daerahmu.|Ada nama budaya, asal, dan keunikan.",
+"T|U|Mengapa keberagaman budaya adalah kekayaan, bukan alasan bermusuhan?|Memperkaya pengetahuan, identitas bangsa; perlu toleransi.|Tiap anggota menceritakan satu tradisi keluarga, lalu rangkum persamaannya.|Semua didengar tanpa diejek.",
+"S|U|Bagaimana cara kamu melestarikan budaya lokal di era gawai?|Belajar, mempraktikkan, mengenalkan lewat media digital dengan bijak.|Peragakan salam atau ungkapan santun daerahmu.|Diperagakan dan dijelaskan maknanya."
+],
+"NKRI dan Musyawarah": [
+"A|P|NKRI adalah singkatan dari ...|Negara Kesatuan Republik Indonesia;Negara Kerajaan Republik Indonesia;Negara Kesatuan Rakyat Indonesia;Nusantara Kesatuan Republik Indonesia|Tunjukkan pada gambar peta lima pulau besar Indonesia atau sebutkan urut dari barat.|Lima pulau besar disebut benar.",
+"T|P|Jika musyawarah belum mencapai mufakat, keputusan dapat diambil dengan ...|Pemungutan suara;Paksaan;Undian rahasia oleh ketua;Membubarkan kelas|Lakukan musyawarah memilih tema pojok kelas, lalu voting bila perlu.|Pendapat dihargai dan hasil diterima.",
+"C|I|Peristiwa 28 Oktober 1928 dikenal sebagai Sumpah ...|pemuda;sumpah pemuda|Tulis ikrar persatuan versi kelasmu, bacakan bersama.|Ikrar bermakna persatuan.",
+"A|U|Apa sikap yang tepat jika usulmu tidak terpilih dalam musyawarah?|Menerima dengan lapang dada dan ikut melaksanakan keputusan.|Peragakan menerima hasil keputusan dengan santun.|Sikap positif dan tetap berkontribusi.",
+"S|U|Apa satu hal yang bisa dilakukan anak SD untuk menjaga keutuhan NKRI?|Rukun, tidak mengejek perbedaan, mencintai produk dan budaya, cek kabar sebelum percaya.|Buat slogan 'Aku Cinta Indonesia' dan presentasikan.|Slogan memuat tindakan nyata."
+]};
+EK_BANK["5-mat"] = {
+"Bilangan, KPK, dan FPB": [
+"A|I|KPK dari 4 dan 6 adalah ...|12|Loncat-hitung kelipatan 4 dan 6 sampai bertemu.|Kelipatan persekutuan pertama ditemukan.",
+"A|I|FPB dari 18 dan 24 adalah ...|6|Susun pohon faktor 18 dan 24.|Faktor prima benar.",
+"C|P|Bilangan prima di bawah ini adalah ...|29;21;27;39|Buat saringan bilangan prima 1 sampai 30.|Sepuluh bilangan prima ditandai benar.",
+"T|U|Lampu A menyala tiap 6 detik, lampu B tiap 8 detik. Kapan menyala bersama lagi? Jelaskan.|Setelah 24 detik (KPK 6 dan 8).|Dua siswa bertepuk tiap 6 dan 8 hitungan untuk membuktikan.|Tepukan bersama pada hitungan 24.",
+"S|I|Hasil dari 125 x 48 adalah ...|6000;6.000|Temukan cara cepat menghitungnya dan jelaskan.|Strategi masuk akal, misalnya 125 x 8 x 6."
+],
+"Pecahan dan Desimal": [
+"A|I|Hasil 1/2 + 1/3 = ... (tulis a/b)|5/6|Buktikan dengan gambar persegi panjang dibagi 6.|Arsiran menunjukkan 5 dari 6.",
+"C|I|Hasil 3/4 - 1/8 = ... (tulis a/b)|5/8|Gambar model pecahan untuk pengurangan ini.|Penyebut disamakan menjadi 8.",
+"A|P|Bentuk persen dari 3/5 adalah ...|60%;35%;53%;30%|Arsir 60 dari 100 petak.|Jumlah petak arsiran tepat.",
+"T|U|Resep butuh 3/4 kg tepung. Tersedia 1/2 kg. Berapa kekurangannya? Jelaskan.|Kurang 1/4 kg.|Peragakan dengan potongan kertas sebagai takaran.|Selisih ditunjukkan dengan benar.",
+"S|I|2,5 + 1,75 = ...|4,25;4.25|Buat cerita belanja yang memakai operasi tersebut.|Cerita sesuai operasi dan jawabannya."
+],
+"Bangun Datar dan Ruang": [
+"A|I|Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah ... cm persegi|30|Gunting persegi panjang menjadi dua segitiga sama.|Menunjukkan segitiga = setengah persegi panjang.",
+"A|I|Volume kubus dengan rusuk 5 cm adalah ... cm kubik|125|Susun atau gambar kubus satuan untuk menjelaskan volume.|Menjelaskan panjang x lebar x tinggi.",
+"C|P|Banyak sisi pada balok adalah ...|6;4;8;12|Buat jaring-jaring balok dari kertas.|Jaring-jaring dapat dilipat menjadi balok.",
+"T|I|Volume balok 8 cm x 4 cm x 3 cm adalah ... cm kubik|96|Ukur kotak di kelas dan perkirakan volumenya.|Tiga ukuran diambil dan dikalikan benar.",
+"S|U|Dua kotak bervolume 60 cm kubik. Apakah ukurannya harus sama? Jelaskan dengan contoh.|Tidak; contoh 5x4x3 dan 10x3x2.|Rancang dua balok berbeda bervolume sama.|Kedua hasil kali sama."
+],
+"Data, Kecepatan, dan Skala": [
+"A|I|Rata-rata dari 70, 80, dan 90 adalah ...|80|Ratakan tiga tumpukan benda hingga sama tinggi.|Menjelaskan makna rata-rata.",
+"T|I|Nilai: 7, 8, 8, 9, 6, 8. Modusnya adalah ...|8|Kumpulkan data nomor sepatu 6 teman dan cari modusnya.|Data dicatat dan modus benar.",
+"A|I|Jarak 120 km ditempuh dalam 2 jam. Kecepatannya ... km/jam|60|Ukur waktu berjalan 5 meter lalu hitung meter per detik.|Jarak dibagi waktu dengan satuan benar.",
+"C|I|Skala 1:100. Panjang 5 cm pada denah berarti ... meter sebenarnya.|5|Buat denah meja guru dengan skala sederhana.|Ukuran denah proporsional.",
+"S|U|Grafik menunjukkan peminjaman buku naik tiap bulan. Apa kesimpulanmu dan saranmu?|Minat baca meningkat; tambah koleksi, jadwal baca.|Sampaikan usul kepada 'petugas perpustakaan' (teman).|Usul didasarkan data."
+]};
+EK_BANK["5-bin"] = {
+"Teks Informasi": [
+"A|P|Teks yang menyajikan fakta untuk menambah pengetahuan disebut teks ...|Informasi;Dongeng;Pantun;Fabel|Bacakan satu fakta menarik seperti penyiar berita.|Lafal jelas dan intonasi sesuai.",
+"T|P|Unsur 5W+1H untuk menanyakan alasan adalah ...|Mengapa;Siapa;Kapan;Di mana|Wawancarai teman dengan enam kata tanya.|Enam pertanyaan lengkap.",
+"A|U|'Hutan bakau menahan ombak sehingga pantai tidak mudah terkikis. Akarnya menjadi rumah ikan kecil.' Tulis kesimpulannya.|Hutan bakau penting melindungi pantai dan menjadi habitat ikan.|Jelaskan kesimpulanmu tanpa membaca teks.|Memakai kata sendiri dan akurat.",
+"C|I|Ringkasan disusun dari gagasan ... setiap paragraf.|pokok;utama|Buat peta konsep dari bacaan pendek yang kamu ingat.|Gagasan pusat dan rincian terhubung.",
+"S|U|Kamu menerima pesan berantai 'minum es membuat tinggi'. Bagaimana mengeceknya?|Cek sumber tepercaya, tanya guru/tenaga kesehatan, jangan sebar.|Perankan menasihati teman agar tidak menyebar kabar.|Alasan logis dan santun."
+],
+"Kosakata dan Imbuhan": [
+"A|P|Awalan me- + 'sapu' menjadi ...|Menyapu;Mesapu;Mensapu;Mengsapu|Peragakan 3 kata kerja berawalan me-.|Bentuk kata benar.",
+"A|P|Kata baku yang benar adalah ...|Apotek;Apotik;Apotig;Apothek|Cari 3 pasang kata baku dan tidak baku.|Ketiga pasangan tepat.",
+"C|I|Lawan kata 'modern' pada ungkapan 'pasar modern' adalah ...|tradisional|Buat teka-teki kata untuk temanmu.|Petunjuk sesuai makna.",
+"T|P|'Ia membanting tulang demi keluarga.' Ungkapan 'membanting tulang' berarti ...|Bekerja keras;Terjatuh;Marah besar;Berolahraga|Berkelompok memperagakan satu idiom untuk ditebak.|Idiom dan arti sesuai.",
+"S|I|Imbuhan pada kata 'kebersihan' adalah ke- dan ...|an;-an|Bentuk 4 kata dengan imbuhan ke-an.|Kata bermakna dan benar."
+],
+"Kalimat Efektif dan Kata Hubung": [
+"A|P|Kalimat efektif yang benar adalah ...|Para siswa membaca buku.;Para siswa-siswa membaca buku.;Semua para siswa membaca buku.;Banyak siswa-siswa membaca buku.|Perbaiki dua kalimat boros buatan temanmu.|Tidak ada pengulangan makna.",
+"T|P|'Aku tidak masuk ... sakit.' Kata hubung yang tepat adalah ...|karena;tetapi;atau;sedangkan|Sambung cerita bergiliran memakai kata hubung berbeda.|Kata hubung sesuai hubungan makna.",
+"A|I|'Dia pandai, ... rendah hati.' Isi dengan kata hubung yang menyatakan penambahan.|dan;serta;lagi pula;juga|Ucapkan 3 pujian tulus dengan kalimat majemuk.|Kalimat runtut dan positif.",
+"C|U|Gabungkan: 'Hujan turun deras. Kami tetap berangkat sekolah.'|Meskipun hujan turun deras, kami tetap berangkat sekolah.|Gambar ilustrasi kalimat itu dan beri keterangan.|Keterangan memakai kalimat majemuk.",
+"S|U|Apa beda kalimat langsung dan tidak langsung? Beri contoh.|Langsung memakai tanda petik; tidak langsung melaporkan ucapan.|Perankan dialog lalu laporkan dalam kalimat tidak langsung.|Perubahan kata ganti tepat."
+],
+"Narasi dan Presentasi": [
+"A|P|Tokoh yang berwatak baik dalam cerita disebut ...|Protagonis;Antagonis;Latar;Alur|Perankan tokoh baik dalam situasi menolong.|Watak terlihat lewat ucapan dan tindakan.",
+"C|I|Tempat, waktu, dan suasana cerita disebut ...|latar;setting|Gambar latar cerita buatanmu dan ceritakan.|Tempat, waktu, suasana jelas.",
+"T|P|Urutan alur yang umum adalah ...|Pengenalan, masalah, penyelesaian;Penyelesaian, judul, tamat;Masalah, judul, pengarang;Tamat, pengenalan, latar|Susun cerita berantai dengan tiga bagian alur.|Ada masalah dan penyelesaian.",
+"S|U|Apa amanat yang bisa diambil dari cerita kancil yang menipu buaya? Berikan pendapatmu.|Cerdik saat bahaya, tetapi menipu tidak selalu baik.|Ubah akhir cerita agar lebih jujur dan sampaikan.|Akhir baru logis dan bermakna.",
+"A|U|Sebutkan tiga hal agar presentasi mudah dipahami.|Suara jelas, urutan runtut, kontak mata, alat bantu.|Presentasikan hobimu selama 30 detik.|Memiliki pembuka, isi, penutup."
+]};
+EK_BANK["5-ipas"] = {
+"Cahaya dan Bunyi": [
+"A|P|Cahaya merambat ...|Lurus;Berkelok selalu;Hanya dalam air;Hanya malam hari|Buktikan dengan lubang pada kertas dan sumber cahaya (atau gambar).|Menjelaskan posisi lubang harus sejajar.",
+"C|P|Pelangi terbentuk karena peristiwa ... cahaya.|Pembiasan dan penguraian;Pemantulan bunyi;Pembakaran;Pembekuan|Gambar pelangi dengan urutan warnanya.|Urutan merah sampai ungu benar.",
+"A|P|Bunyi dihasilkan oleh benda yang ...|Bergetar;Diam;Berwarna;Dingin|Rasakan getaran tenggorokan saat bersenandung.|Menghubungkan getaran dengan bunyi.",
+"T|I|Bunyi tidak dapat merambat di ruang ...|hampa;hampa udara;vakum|Buat telepon benang atau gambar rancangannya dan uji.|Menjelaskan benang sebagai perantara.",
+"S|U|Mengapa ruang musik dipasangi bahan lunak pada dindingnya?|Meredam bunyi dan mengurangi gema.|Bandingkan suara tepuk di ruang terbuka dan dekat dinding.|Pengamatan dan kesimpulan sesuai."
+],
+"Ekosistem": [
+"A|P|Makhluk yang membuat makanan sendiri disebut ...|Produsen;Konsumen;Pengurai;Pemangsa|Susun rantai makanan sawah dengan peran siswa.|Urutan dan arah energi benar.",
+"T|I|Jamur dan bakteri yang menguraikan sisa makhluk hidup disebut ...|pengurai;dekomposer|Amati halaman dan catat tanda penguraian.|Temuan relevan.",
+"A|P|Pada rantai padi → tikus → ular → elang, konsumen tingkat I adalah ...|Tikus;Padi;Ular;Elang|Gambar jaring-jaring makanan minimal dua rantai.|Panah menunjukkan arah makan dengan benar.",
+"C|U|Apa akibatnya jika ular sawah habis diburu?|Tikus bertambah, padi rusak, elang kekurangan makanan.|Buat poster pelestarian satu hewan.|Pesan dan alasan ekologis jelas.",
+"S|U|Kolam sekolah berbau dan ikan mati. Selidiki kemungkinan penyebab dan solusinya.|Sampah/pakan berlebih, oksigen kurang; bersihkan, atur pakan, ganti air bertahap.|Diskusikan sebagai tim peneliti lalu laporkan.|Dugaan disertai cara mengecek."
+],
+"Tubuh Manusia": [
+"A|P|Organ utama pernapasan manusia adalah ...|Paru-paru;Lambung;Ginjal;Hati|Hitung napasmu 30 detik sebelum dan sesudah jalan di tempat.|Membandingkan dan menjelaskan perbedaan.",
+"C|I|Gas yang dikeluarkan saat kita mengembuskan napas lebih banyak daripada saat menghirup: karbon ...|dioksida;karbon dioksida;co2|Buat model alur udara: hidung, tenggorokan, paru-paru.|Urutan organ benar.",
+"A|P|Pencernaan makanan dimulai di ...|Mulut;Usus besar;Lambung;Kerongkongan|Peragakan perjalanan makanan bersama 5 peran organ.|Urutan organ pencernaan benar.",
+"T|P|Penyerapan sari makanan terutama terjadi di ...|Usus halus;Kerongkongan;Mulut;Anus|Susun menu seimbang untuk bekal sekolah.|Ada sumber tenaga, pembangun, dan pengatur.",
+"S|U|Mengapa sarapan penting sebelum belajar?|Memberi energi dan membantu konsentrasi.|Kampanyekan sarapan sehat dalam 20 detik.|Ajakan jelas dan beralasan."
+],
+"Siklus Air dan Bumi": [
+"A|P|Urutan siklus air yang benar adalah ...|Penguapan, pengembunan, hujan;Hujan, pembekuan, pembakaran;Pengembunan, peleburan, api;Penguapan, pembakaran, hujan|Gambar siklus air dengan panah.|Tahapan berurutan dan berlabel.",
+"A|I|Air hujan yang meresap ke dalam tanah disebut proses ...|infiltrasi;peresapan;resapan|Tuang sedikit air pada tanah dan lantai, bandingkan.|Menyimpulkan daya resap.",
+"C|U|Mengapa pohon membantu mencegah banjir?|Akar membantu air meresap dan menahan tanah.|Rancang taman resapan di halaman sekolah.|Rancangan menunjukkan fungsi resapan.",
+"T|P|Lapisan Bumi tempat kita hidup adalah ...|Kerak;Inti dalam;Inti luar;Mantel bawah|Buat model lapisan Bumi dengan gambar lingkaran berwarna.|Urutan lapisan benar.",
+"S|U|Sebutkan tiga cara menghemat air dan siapa yang bisa membantumu.|Tutup keran, pakai secukupnya, gunakan ulang air bekas cucian sayur untuk tanaman.|Buat janji hemat air bersama kelompok.|Janji konkret dan dapat dicek."
+]};
+
+</script><script>
+/* Bank misi Kelas 6 (Fase C). Format sama dengan data4.js */
+EK_BANK["6-ppkn"] = {
+"Perumusan dan Penerapan Pancasila": [
+"A|P|Lembaga yang merumuskan dasar negara sebelum PPKI adalah ...|BPUPKI;MPR;DPR;KPU|Perankan sidang singkat: ketua, pengusul, dan penanggap.|Peserta menyampaikan dan menanggapi dengan tertib.",
+"T|U|Sila pertama dalam Piagam Jakarta diubah demi persatuan. Apa nilai yang dapat diteladani?|Mengutamakan persatuan, menghargai keberagaman, musyawarah.|Diskusikan contoh mengalah demi kepentingan bersama di kelas.|Contoh relevan dan disepakati.",
+"C|I|Piagam Jakarta disusun pada tanggal 22 ... 1945.|juni|Buat infografik mini tokoh Panitia Sembilan (minimal 3 tokoh).|Nama tokoh benar dan tersaji rapi.",
+"S|U|Di media sosial ada teman diejek karena agamanya. Bagaimana sikapmu menurut Pancasila?|Tidak ikut mengejek, mendukung korban, melapor ke orang dewasa; sila 1, 2, 3.|Tulis komentar balasan yang santun dan menyejukkan.|Komentar tidak menyerang dan mengajak menghargai.",
+"A|U|Berikan contoh penerapan sila kelima oleh siswa kelas 6 sebagai kakak kelas.|Berbagi giliran lapangan secara adil dengan adik kelas.|Rancang aturan giliran pemakaian lapangan.|Aturan adil bagi semua kelas."
+],
+"Konstitusi dan Aturan": [
+"A|P|Hukum dasar tertulis negara Indonesia adalah ...|UUD Negara Republik Indonesia Tahun 1945;Peraturan sekolah;Peraturan desa;Sumpah Pemuda|Susun urutan: aturan kelas, tata tertib sekolah, undang-undang, UUD.|Menjelaskan tingkatan aturan.",
+"A|I|Bentuk negara Indonesia menurut UUD 1945 adalah negara kesatuan yang berbentuk ...|republik|Jelaskan arti republik dengan bahasamu.|Menyebut pemimpin dipilih, bukan diwariskan.",
+"T|P|Kepala negara sekaligus kepala pemerintahan Indonesia adalah ...|Presiden;Ketua MPR;Gubernur;Ketua DPR|Simulasikan pemilihan ketua kelompok yang jujur dan rahasia.|Proses tertib dan hasil diterima.",
+"C|U|Mengapa setiap warga negara harus taat hukum?|Agar tertib, adil, hak terlindungi.|Buat komik tentang akibat melanggar dan menaati aturan.|Sebab-akibat terlihat jelas.",
+"S|U|Aturan 'dilarang membawa gawai' dirasa memberatkan. Bagaimana cara menyampaikan usul perubahan?|Lewat musyawarah, wakil kelas, alasan dan solusi, tetap taat selama belum diubah.|Sampaikan usulmu kepada 'kepala sekolah' (teman).|Usul santun, beralasan, dan menawarkan solusi."
+],
+"Keberagaman dan Persatuan": [
+"A|P|Sikap menghargai perbedaan keyakinan disebut ...|Toleransi;Diskriminasi;Egoisme;Prasangka|Peragakan satu contoh toleransi saat hari raya.|Contoh menghormati tanpa memaksa.",
+"A|P|Perlakuan membeda-bedakan orang karena suku atau warna kulit disebut ...|Diskriminasi;Musyawarah;Gotong royong;Integritas|Buat kalimat penolakan santun terhadap diskriminasi.|Kalimat tegas dan santun.",
+"C|I|Semboyan negara Indonesia diambil dari kitab Sutasoma karya Mpu ...|tantular;mpu tantular|Buat lambang kelompok yang menggambarkan keberagaman anggotanya.|Lambang mewakili semua anggota.",
+"T|U|Mengapa prasangka terhadap kelompok lain berbahaya? Bagaimana mengatasinya?|Memicu konflik; kenali, berdialog, cek fakta.|Kenali satu hal baru tentang tiap anggota kelompok.|Setiap anggota dikenal lebih baik.",
+"S|U|Dua teman berselisih karena mendukung tim berbeda. Jadilah penengah.|Dengarkan keduanya, cari titik temu, ingatkan persahabatan.|Bermain peran sebagai penengah.|Penengah adil dan tidak memihak."
+],
+"Indonesia dan Dunia": [
+"A|P|Organisasi kerja sama negara-negara Asia Tenggara adalah ...|ASEAN;NATO;UNI EROPA;OPEC|Sebutkan 5 negara anggota ASEAN bergiliran.|Lima negara benar.",
+"C|I|Kota tempat ASEAN dibentuk melalui deklarasi pada 1967 adalah ...|bangkok|Desain bendera persahabatan antarnegara dan jelaskan maknanya.|Desain dan makna selaras.",
+"T|P|Konferensi Asia-Afrika pertama tahun 1955 diadakan di kota ...|Bandung;Jakarta;Yogyakarta;Surabaya|Simulasikan konferensi kecil membahas masalah sampah.|Tiap 'negara' memberi usul.",
+"A|U|Apa manfaat kerja sama antarnegara bagi Indonesia?|Perdagangan, pendidikan, bantuan bencana, perdamaian.|Buat daftar kerja sama yang ingin kamu usulkan.|Usul relevan beserta manfaat.",
+"S|U|Bagaimana anak Indonesia dapat menunjukkan cinta tanah air saat berkenalan dengan anak dari negara lain?|Memperkenalkan budaya dengan santun dan menghargai budaya mereka.|Perkenalkan Indonesia dalam 20 detik seperti duta cilik.|Informasi benar dan penuh percaya diri."
+]};
+EK_BANK["6-mat"] = {
+"Bilangan Bulat": [
+"A|I|Hasil dari -7 + 12 adalah ...|5|Melangkah pada garis bilangan di lantai untuk membuktikan.|Arah dan jumlah langkah benar.",
+"A|I|Hasil dari 8 - 15 adalah ...|-7|Peragakan dengan cerita suhu atau lantai gedung.|Cerita sesuai operasi.",
+"C|I|Hasil dari (-6) x 4 adalah ...|-24|Buat kartu pola perkalian dari 2 x 4 sampai -3 x 4.|Pola turun 4 terlihat.",
+"T|P|Urutan dari terkecil yang benar adalah ...|-9, -2, 0, 5;0, -2, -9, 5;-2, -9, 0, 5;5, 0, -2, -9|Berbaris memegang kartu bilangan sesuai urutan.|Urutan barisan benar.",
+"S|U|Suhu pagi -3 derajat, siang naik 10 derajat, malam turun 8 derajat. Berapa suhu malam? Jelaskan.|-1 derajat.|Gambar termometer dan tandai perubahan.|Tiap perubahan ditandai tepat."
+],
+"Rasio, Persen, dan Skala": [
+"A|P|Perbandingan 12 : 18 bila disederhanakan menjadi ...|2 : 3;3 : 2;4 : 9;6 : 8|Susun benda dua warna dengan perbandingan 2:3.|Jumlah benda sesuai rasio.",
+"A|I|25% dari 200 adalah ...|50|Tunjukkan dengan petak 10 x 10 makna 25%.|Seperempat bagian diarsir.",
+"C|I|Harga Rp80.000 diskon 20%. Harga bayar (angka saja) ...|64000;64.000;rp64.000;rp 64.000|Buat papan toko dengan diskon dan hitungannya.|Diskon dan harga akhir benar.",
+"T|I|Skala 1:200.000. Jarak 4 cm pada peta = ... km|8|Buat peta rute rumah-sekolah sederhana dengan skala.|Skala dicantumkan dan konsisten.",
+"S|U|Sirup : air = 1 : 4. Untuk 2 liter minuman, berapa sirup dan air? Jelaskan.|0,4 liter sirup dan 1,6 liter air.|Simulasikan dengan 10 gelas takar (gambar atau nyata).|2 bagian sirup, 8 bagian air."
+],
+"Lingkaran dan Bangun Ruang": [
+"A|I|Jari-jari 7 cm. Keliling lingkaran (pi = 22/7) adalah ... cm|44|Ukur keliling dan diameter benda bulat, lalu bagi.|Hasil mendekati 3,14.",
+"A|I|Luas lingkaran berjari-jari 7 cm (pi = 22/7) adalah ... cm persegi|154|Gunting lingkaran menjadi juring dan susun ulang.|Menunjukkan bentuk mendekati persegi panjang.",
+"C|I|Volume tabung berjari-jari 7 cm, tinggi 10 cm (pi = 22/7) adalah ... cm kubik|1540;1.540|Rancang kemasan tabung dan beri label ukuran.|Jaring-jaring memuat dua lingkaran dan selimut.",
+"T|I|Volume prisma segitiga: alas segitiga 6 cm, tinggi segitiga 4 cm, panjang prisma 10 cm = ... cm kubik|120|Buat model prisma dari karton.|Model memiliki 5 sisi.",
+"S|U|Kolam 4 m x 2 m x 1 m diisi 3/4 penuh. Berapa liter airnya? Jelaskan.|Volume air 6 meter kubik = 6.000 liter.|Perkirakan isi ember kelas dan bandingkan.|Konversi 1 meter kubik = 1.000 liter."
+],
+"Statistika dan Peluang Sederhana": [
+"A|I|Median dari 4, 9, 6, 8, 5 adalah ...|6|Berbaris menurut tinggi dan temukan yang di tengah.|Data diurutkan sebelum mencari tengah.",
+"T|I|Rata-rata 4 bilangan adalah 15. Tiga di antaranya 12, 14, 18. Bilangan keempat ...|16|Buktikan dengan meratakan tumpukan benda.|Jumlah total 60.",
+"A|P|Peluang muncul angka genap saat melempar dadu 1-6 adalah ...|1/2;1/6;1/3;2/3|Lempar dadu 12 kali dan catat hasil genap.|Membandingkan hasil dengan perkiraan.",
+"C|U|Kapan diagram garis lebih tepat daripada diagram lingkaran?|Untuk perubahan data dari waktu ke waktu.|Buat diagram garis suhu 5 hari (data karangan).|Sumbu berlabel dan titik tepat.",
+"S|U|Nilai tim A: 80, 80, 80. Tim B: 100, 80, 60. Rata-ratanya sama. Apa bedanya?|A konsisten, B menyebar.|Diskusikan cara tim saling membantu belajar.|Ada strategi belajar bersama."
+]};
+EK_BANK["6-bin"] = {
+"Gagasan dan Kesimpulan": [
+"A|P|Kesimpulan yang baik harus ...|Merangkum gagasan penting sesuai teks;Mengutip kalimat pertama teks;Menambahkan pendapat pribadi pembaca;Menyebut semua rincian dan contoh|Simak cerita 4 kalimat dari teman, simpulkan satu kalimat.|Kesimpulan akurat dan ringkas.",
+"T|U|'Membaca 15 menit sehari menambah kosakata dan melatih fokus. Kebiasaan ini dapat dimulai dari buku yang disukai.' Apa gagasan utamanya?|Membaca rutin bermanfaat dan bisa dimulai dari bacaan yang disukai.|Saling rekomendasikan buku beserta alasannya.|Alasan jelas dan spesifik.",
+"A|I|Gagasan utama yang terletak di akhir paragraf membuat paragraf bersifat ...|induktif|Susun paragraf lisan yang diakhiri gagasan utama.|Kalimat khusus mengarah ke kesimpulan.",
+"C|U|Buat judul menarik untuk teks tentang bank sampah dan jelaskan alasannya.|Judul singkat, sesuai isi, memikat.|Desain sampul untuk judul tersebut.|Sampul selaras dengan isi.",
+"S|U|Penulis menyatakan 'gawai selalu buruk'. Setujukah kamu? Berikan alasan seimbang.|Tidak selalu; bermanfaat bila dipakai bijak, buruk bila berlebihan.|Debat mini: satu pro, satu kontra, lalu simpulkan.|Argumen beralasan dan saling mendengar."
+],
+"Fakta dan Opini": [
+"A|P|Manakah yang merupakan fakta?|Air mendidih pada 100 derajat Celsius di permukaan laut.;Matematika paling menyenangkan.;Kucing hewan terlucu.;Pantai lebih indah daripada gunung.|Ucapkan satu fakta dan satu opini, teman menebak.|Tebakan disertai alasan.",
+"A|P|Kata yang sering menandai opini adalah ...|Menurut saya;Berdasarkan data;Pada tanggal;Sebanyak 30|Sampaikan pendapat tentang kantin sehat secara santun.|Ada pendapat dan alasan.",
+"C|I|Informasi yang dapat dibuktikan kebenarannya disebut ...|fakta|Buat kartu permainan 'Fakta atau Opini' (4 kartu).|Kunci kartu benar.",
+"T|U|Iklan: 'Minuman X paling sehat sedunia!' Bagaimana kamu menilainya?|Klaim berlebihan/opini; perlu bukti, cek kandungan.|Ubah iklan itu menjadi iklan yang jujur.|Iklan baru menarik tanpa klaim palsu.",
+"S|U|Mengapa penting memeriksa sumber berita sebelum membagikannya?|Mencegah hoaks dan kerugian orang lain.|Buat daftar 3 langkah cek berita.|Langkah dapat dipraktikkan."
+],
+"Eksplanasi dan Pidato": [
+"A|P|Teks eksplanasi menjelaskan ...|Proses terjadinya suatu peristiwa;Cara membuat suatu barang;Pengalaman pribadi penulis;Ajakan melakukan sesuatu|Jelaskan proses terjadinya hujan seperti ilmuwan cilik.|Urutan sebab-akibat benar.",
+"C|P|Bagian pidato yang berisi salam dan sapaan adalah ...|Pembuka;Isi;Kesimpulan;Lampiran|Buat pembuka pidato Hari Pendidikan dan sampaikan.|Salam, sapaan, syukur lengkap.",
+"T|I|Kalimat 'Marilah kita menjaga kebersihan' termasuk kalimat ...|ajakan;persuasif;persuasi|Susun pidato 3 bagian bersama kelompok.|Tiap anggota membawakan satu bagian.",
+"A|I|Kata hubung sebab-akibat: 'Tanah longsor terjadi ... hutan gundul.'|karena;sebab;akibat|Gambar alur sebab-akibat tanah longsor.|Panah sebab-akibat logis.",
+"S|U|Kamu gugup sebelum berpidato. Strategi apa yang bisa kamu lakukan?|Latihan, tarik napas, catatan kecil, tatap teman yang ramah.|Praktikkan pidato 20 detik setelah tarik napas.|Berani mencoba dan menyelesaikan."
+],
+"Sastra dan Surat": [
+"A|P|Bunyi akhir pantun yang umum berpola ...|a-b-a-b;a-a-b-b;a-b-b-a;a-b-c-d|Buat pantun nasihat buatanmu sendiri dan bacakan.|Empat baris: sampiran dan isi berima a-b-a-b.",
+"C|I|Majas yang menganggap benda mati seperti manusia disebut ...|personifikasi|Tulis dua kalimat personifikasi tentang alam dan peragakan.|Benda diberi sifat manusia.",
+"A|P|Surat izin tidak masuk sekolah termasuk surat ...|Pribadi yang bersifat resmi;Niaga;Lamaran;Edaran pemerintah|Tulis surat izin singkat dengan data karangan.|Tanggal, tujuan, alasan, tanda tangan lengkap.",
+"T|P|'Raja yang sombong akhirnya kehilangan sahabat.' Amanatnya adalah ...|Jangan bersikap sombong;Jadilah raja;Sahabat tidak penting;Harta selalu utama|Dramakan cerita itu dengan akhir raja meminta maaf.|Pesan tersampaikan lewat peran.",
+"S|U|Ceritakan satu tokoh yang menginspirasimu dan sifat yang ingin kamu tiru.|Menyebut tokoh, sifat, alasan, contoh penerapan.|Buat 'kartu pahlawanku' dengan gambar simbol.|Sifat tokoh terhubung dengan diri."
+]};
+EK_BANK["6-ipas"] = {
+"Makhluk Hidup dan Adaptasi": [
+"A|P|Kaktus memiliki daun berbentuk duri untuk ...|Mengurangi penguapan;Menarik ikan;Membuat bunyi;Menyimpan cahaya malam|Gambar adaptasi kaktus dan beri keterangan.|Bentuk dikaitkan dengan fungsi.",
+"T|P|Bunglon mengubah warna tubuh untuk ... (cara adaptasi)|Menyamarkan diri;Berfotosintesis;Bernapas di air;Menghasilkan listrik|Permainan kamuflase: sembunyikan kertas warna di kelas.|Menyimpulkan manfaat penyamaran.",
+"A|I|Tumbuhan yang hidup di air seperti teratai disebut tumbuhan ...|hidrofit;air|Rancang hewan khayalan yang cocok hidup di gurun.|Minimal tiga ciri adaptif beralasan.",
+"C|P|Masa peralihan dari anak menuju remaja disebut ...|Pubertas;Metamorfosis;Hibernasi;Migrasi|Buat poster kebiasaan menjaga kebersihan diri saat remaja.|Kebiasaan sehat dan sopan.",
+"S|U|Mengapa sebagian burung bermigrasi?|Mencari makanan dan tempat berkembang biak saat musim berubah.|Peragakan rute migrasi dan tantangannya.|Menyebut alasan dan risiko."
+],
+"Listrik dan Energi": [
+"A|P|Agar lampu menyala, rangkaian listrik harus ...|Tertutup;Terbuka;Tanpa sumber;Basah|Gambar rangkaian baterai, kabel, sakelar, lampu.|Rangkaian tertutup dan lengkap.",
+"A|P|Bahan yang dapat menghantarkan listrik disebut ...|Konduktor;Isolator;Resin;Kompos|Kelompokkan 6 benda menjadi konduktor/isolator (tanpa menyentuh listrik).|Pengelompokan tepat.",
+"T|U|Apa keuntungan rangkaian paralel pada lampu rumah?|Jika satu lampu putus, lainnya tetap menyala.|Peragakan rangkaian seri dan paralel dengan barisan siswa.|Perbedaan aliran terlihat.",
+"C|I|Alat yang berfungsi memutus dan menyambung arus listrik disebut ...|sakelar;saklar|Buat poster keselamatan listrik di rumah.|Minimal tiga larangan/anjuran benar.",
+"S|U|Tagihan listrik keluarga naik. Susun rencana penghematan.|Matikan alat tak dipakai, cabut pengisi daya, pakai lampu hemat energi.|Buat daftar cek hemat energi untuk seminggu.|Rencana terukur."
+],
+"Bumi dan Tata Surya": [
+"A|P|Planet yang paling dekat dengan Matahari adalah ...|Merkurius;Venus;Mars;Jupiter|Berperan menjadi planet dan berbaris urut.|Urutan delapan planet benar.",
+"T|P|Pergantian siang dan malam disebabkan oleh ...|Rotasi Bumi;Revolusi Bulan saja;Awan;Pasang laut|Peragakan dengan bola dan senter (atau gambar).|Bumi berputar, separuh terang.",
+"A|I|Bumi mengelilingi Matahari satu kali dalam sekitar ... hari.|365;365,25;365 1/4|Peragakan rotasi sekaligus revolusi.|Membedakan kedua gerak.",
+"C|I|Gerhana saat Bumi berada di antara Matahari dan Bulan disebut gerhana ...|bulan|Gambar posisi gerhana bulan dan matahari.|Posisi tiga benda benar.",
+"S|U|Mengapa kita tidak boleh menatap Matahari langsung saat gerhana?|Sinar dapat merusak retina mata.|Buat pesan keselamatan pengamatan gerhana.|Pesan jelas dan benar."
+],
+"Sejarah, Ekonomi, dan Lingkungan": [
+"A|P|Proklamasi Kemerdekaan Indonesia dibacakan oleh ...|Ir. Soekarno;Ki Hajar Dewantara;R.A. Kartini;Jenderal Sudirman|Bacakan teks naratif buatanmu tentang suasana 17 Agustus 1945.|Fakta tokoh, tempat, waktu benar.",
+"T|P|Kegiatan menghasilkan barang atau jasa disebut ...|Produksi;Konsumsi;Distribusi;Impor|Simulasikan produksi, distribusi, konsumsi dengan produk karya.|Tiga peran berjalan.",
+"C|U|Rancang satu produk usaha kecil dari barang bekas dan calon pembelinya.|Produk, bahan, pembeli, harga wajar.|Buat sketsa produk dan promosikan.|Ide berguna dan promosi jujur.",
+"A|I|Kegiatan mengolah kembali sampah menjadi barang baru disebut daur ...|ulang;daur ulang|Kelompokkan sampah organik dan anorganik di sekitar.|Pengelompokan benar dan aman.",
+"S|U|Sebutkan satu masalah lingkungan di daerahmu, penyebab, dan solusi yang bisa dilakukan warga.|Masalah nyata, sebab logis, solusi melibatkan warga.|Susun 'rapat warga' singkat untuk memilih solusi.|Solusi disepakati dan realistis."
+]};
+
+</script>
+<script>
+/* Lapisan data. Saat ini localStorage (satu perangkat). Untuk Supabase/Firebase,
+   ganti Adapter.load/save/subscribe; bagian lain hanya memanggil Store. */
+const Adapter = {
+  key: 'edukarya.v1', mem: null, persistent: true,
+  load() { try { const s = localStorage.getItem(this.key); return s ? JSON.parse(s) : this.mem; } catch (e) { this.persistent = false; return this.mem; } },
+  save(d) { this.mem = d; try { localStorage.setItem(this.key, JSON.stringify(d)); } catch (e) { this.persistent = false; } },
+  subscribe(fn) { addEventListener('storage', e => { if (e.key === this.key) fn(); }); }
+};
+const Session = { // identitas per tab, agar tab guru dan tab siswa bisa berdampingan
+  mem: null,
+  get() { try { return JSON.parse(sessionStorage.getItem('ek.auth')); } catch (e) { return this.mem; } },
+  set(v) { this.mem = v; try { sessionStorage.setItem('ek.auth', JSON.stringify(v)); } catch (e) {} }
+};
+const SUBJECTS = { ppkn: ['Pendidikan Pancasila', '🤝'], mat: ['Matematika', '🔢'], bin: ['Bahasa Indonesia', '📖'], ipas: ['IPAS', '🌱'] };
+const uid = () => Math.random().toString(36).slice(2, 9);
+const newCode = () => Math.random().toString(36).slice(2, 7).toUpperCase().replace(/[O0I1]/g, 'X').padEnd(5, 'K');
+const CARD = { A: ['Action Card', '🏃'], C: ['Creative Card', '🎨'], T: ['Team Card', '👥'], S: ['Surprise Card', '🎁'] };
+const QTYPE = { P: 'Pilihan ganda', I: 'Isian singkat', U: 'Uraian / analisis' };
+
+const BASE = (() => {
+  const out = [];
+  for (const [key, topics] of Object.entries(EK_BANK)) {
+    const [grade, subject] = key.split('-'); let n = 0;
+    for (const [topic, lines] of Object.entries(topics)) for (const line of lines) {
+      const [card, type, q, ans, action, indicator] = line.split('|'); n++;
+      const list = ans.split(';');
+      out.push({ id: `${key}-${n}`, no: n, grade: +grade, subject, topic, card, type, q,
+        options: type === 'P' ? list : null, answer: type === 'P' ? list[0] : ans, action, indicator,
+        level: n <= 7 ? 'Mudah' : n <= 14 ? 'Sedang' : 'Menantang', source: 'EDU KARYA' });
+    }
+  }
+  return out;
+})();
+
+const Store = {
+  data: null,
+  load() { this.data = Adapter.load() || emptyData(); return this.data; },
+  update(fn) { this.load(); const r = fn(this.data); Adapter.save(this.data); return r; },
+  reset(demo) { const d = demo ? seed() : emptyData(); d.teacher.pin = this.data.teacher.pin; if (!demo) d.teacher = this.data.teacher; Adapter.save(d); this.load(); },
+  missions(grade, subject) { return BASE.concat(this.data.custom).filter(m => m.grade === grade && m.subject === subject); },
+  active(m) { return !this.data.disabled.includes(m.id); }
+};
+
+const emptyData = () => ({ teacher: { name: 'Guru', school: '' }, classes: [], sessions: [], custom: [], disabled: [] });
+
+function seed() {
+  const students = ['Alya', 'Bima', 'Citra', 'Danu', 'Eka', 'Fajar'].map((name, i) => ({ id: 's' + (i + 1), name, group: i < 3 ? 'Elang' : 'Komodo' }));
+  const d = {
+    teacher: { name: 'Guru Demo', school: 'SD Contoh (data demo)' },
+    classes: [{ id: 'c5', name: '5A Cendekia', grade: 5, code: 'KLS5A', students }],
+    sessions: [], custom: [], disabled: []
+  };
+  const mk = (o) => Object.assign({ classId: 'c5', topic: '', mode: 'individu', duration: 30, difficulty: 'standar', points: { think: 10, action: 15, bonus: 5 }, required: true, device: 'bersama', turn: 0, current: null, records: [], started: null, ended: null }, o);
+  const player = s => ({ id: s.id, name: s.name, members: [s.id], pos: 0, finished: false });
+  const done = mk({ id: 'demo1', code: 'DEMO1', subject: 'mat', demo: true, status: 'selesai', created: Date.now() - 6048e5, ended: Date.now() - 6048e5 + 18e5, players: students.map(s => Object.assign(player(s), { pos: 20, finished: true })) });
+  const bank = BASE.filter(m => m.grade === 5 && m.subject === 'mat');
+  students.forEach((s, i) => [2, 7, 12, 17, 20].forEach((tile, j) => {
+    const m = bank[tile - 1], good = (i * 3 + j * 2) % 7 > 1, lv = 2 + ((i + j) % 3);
+    done.records.push({ id: `dr${i}${j}`, playerId: s.id, tile, mission: m, openedAt: done.created + j * 6e4,
+      think: { answer: good ? m.answer : 'belum tahu', at: done.created + j * 6e4 + 3e4, status: 'dinilai', correct: good },
+      action: { note: 'Tantangan dikerjakan (demo)', at: done.created + j * 6e4 + 5e4, status: (i + j) % 6 ? 'berhasil' : 'belum' },
+      assess: { k: good ? lv : 2, c: 2 + ((i + 2 * j) % 3), m: 2 + ((i * 2 + j) % 3), l: i === 3 ? 2 : lv, bonus: 3, note: 'Terus berlatih, kamu berkembang!', at: done.ended } });
+  }));
+  d.sessions.push(done, mk({ id: 'demo2', code: 'MAIN5', subject: 'ipas', demo: true, status: 'menunggu', created: Date.now(), players: students.slice(0, 3).map(player) }));
+  return d;
+}
+
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ACT = {}, drafts = {};
+const UI = {
+  toast(msg) { const d = document.createElement('div'); d.textContent = msg; $('#toast').appendChild(d); setTimeout(() => d.remove(), 4500); },
+  modal(html) { $('#modal').innerHTML = `<div class="back"><div class="card" role="dialog" aria-modal="true">${html}<p><button class="sec" data-act="close">Tutup</button></p></div></div>`; UI.restore(); },
+  close() { $('#modal').innerHTML = ''; UI.confirmFn = null; },
+  confirm(text, fn) { this.modal(`<h3>${esc(text)}</h3><button class="bad" data-act="yes">Ya, lanjutkan</button>`); this.confirmFn = fn; },
+  restore() { document.querySelectorAll('[data-draft]').forEach(e => { const v = drafts[e.dataset.draft]; if (v === undefined) return; if (e.type === 'radio') e.checked = e.value === v; else if (e.type === 'checkbox') e.checked = v; else e.value = v; }); },
+  clear(prefix) { Object.keys(drafts).forEach(k => k.startsWith(prefix) && delete drafts[k]); },
+  opts(list, sel) { return list.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(sel) ? ' selected' : ''}>${esc(t)}</option>`).join(''); },
+  bar(label, val, cls = '') { return `<div class="bar ${cls}"><span>${esc(label)}</span><i><b style="width:${val ?? 0}%"></b></i><strong>${val ?? '–'}</strong></div>`; },
+  table(head, rows, empty = 'Belum ada data.') { return rows.length ? `<div class="scroll"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : `<p class="mut">${empty}</p>`; },
+  async download(filename, blob) {
+    try {
+      const d = window.claude?.use ? await window.claude.use('downloads') : null;
+      if (d) { await d.save({ filename, data: blob }); return; }
+      if (window.claude?.use) return UI.toast('Unduhan tidak tersedia pada tampilan ini.');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+    } catch (e) { UI.toast('Unduhan dibatalkan atau gagal.'); }
+  }
+};
+ACT.close = UI.close;
+ACT.yes = () => { const f = UI.confirmFn; UI.close(); f && f(); App.render(); };
+document.addEventListener('input', e => { const k = e.target.dataset?.draft; if (k) drafts[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; });
+document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) ACT[b.dataset.act]?.(b.dataset.id, b); });
+document.addEventListener('change', e => { const a = e.target.dataset?.change; if (a) ACT[a]?.(e.target.value, e.target); });
+const val = id => (document.getElementById(id)?.value || '').trim();
+
+</script>
+<script>
+const LADDERS = { 3: 8, 6: 14, 11: 17 }, SNAKES = { 9: 4, 13: 7, 19: 12 };
+const ZONES = ['Gerbang Pengetahuan', 'Eksplorasi Ilmu', 'Laboratorium Kreativitas', 'Puncak Petualangan'];
+const COLORS = ['#2f6fd0', '#e2761b', '#8250c4', '#2f9360', '#c2404a', '#00838f', '#6d4c41', '#d81b60', '#455a64', '#7a7a00'];
+const Game = {
+  busy: false,
+  cell(n) { const r = Math.floor((n - 1) / 5), i = (n - 1) % 5; return { col: r % 2 ? 4 - i : i, row: 3 - r }; },
+  session(id) { return Store.data.sessions.find(s => s.id === id); },
+  /* 20 misi untuk papan: hanya dari kelas & mapel sesi */
+  deck(s) {
+    const cls = Store.data.classes.find(c => c.id === s.classId);
+    const grade = s.grade || cls.grade;
+    let pool = Store.missions(grade, s.subject).filter(m => Store.active(m));
+    if (s.topic) pool = pool.filter(m => m.topic === s.topic);
+    const own = s.useCustom ? pool.filter(m => m.source !== 'EDU KARYA') : [];
+    const replaced = new Set(own.map(m => m.replaces).filter(Boolean));
+    const base = pool.filter(m => m.source === 'EDU KARYA' && !replaced.has(m.id));
+    const list = own.concat(base);
+    if (!list.length) return [];
+    // misi guru menggantikan petak hanya pada sesi ini; bank asli tidak diubah
+    return Array.from({ length: 20 }, (_, i) => own[i] || (base.length ? base[i % base.length] : list[i % list.length]));
+  },
+  score(s, pid) {
+    return s.records.filter(r => r.playerId === pid).reduce((t, r) => {
+      const p = r.mission.points;
+      return t + (r.think?.correct ? (p?.think ?? s.points.think) : 0) + (r.action?.status === 'berhasil' ? (p?.action ?? s.points.action) : 0) + Math.min(r.assess?.bonus || 0, s.points.bonus) + (r.mission.card === 'S' && r.action?.status === 'berhasil' ? 5 : 0);
+    }, 0);
+  },
+  pending(r) { return r.think?.status === 'menunggu' || r.action?.status === 'menunggu'; },
+  status(s, p) {
+    const rs = s.records.filter(r => r.playerId === p.id);
+    if (!rs.length) return ['Belum mulai', ''];
+    if (rs.some(r => this.pending(r))) return ['Menunggu penilaian', 'warn'];
+    return p.finished || s.status === 'selesai' ? ['Selesai', 'ok'] : ['Sedang bermain', ''];
+  },
+  remaining(s) { return s.started ? Math.max(0, s.started + s.duration * 6e4 - Date.now()) : s.duration * 6e4; },
+  board(s) {
+    const deck = this.deck(s), pt = n => { const c = this.cell(n); return [c.col * 100 + 50, c.row * 100 + 50]; };
+    let h = '';
+    for (let n = 1; n <= 20; n++) {
+      const c = this.cell(n), m = deck[n - 1];
+      const ic = LADDERS[n] ? '🪜' : SNAKES[n] ? '🐍' : n === 20 ? '🏆' : CARD[m?.card || 'A'][1];
+      h += `<div class="tile z${Math.floor((n - 1) / 5)}" style="left:${c.col * 20}%;top:${c.row * 25}%" title="Petak ${n} · ${ZONES[Math.floor((n - 1) / 5)]}${m ? ' · ' + esc(m.topic) : ''}"><span>${n}</span><span class="ic">${ic}</span></div>`;
+    }
+    let svg = '';
+    for (const [a, b] of Object.entries(LADDERS)) {
+      const [x1, y1] = pt(+a), [x2, y2] = pt(b), L = Math.hypot(x2 - x1, y2 - y1), dx = -(y2 - y1) / L * 13, dy = (x2 - x1) / L * 13;
+      svg += `<g stroke="#a4682a" stroke-width="6" stroke-linecap="round"><path d="M${x1 + dx} ${y1 + dy}L${x2 + dx} ${y2 + dy}M${x1 - dx} ${y1 - dy}L${x2 - dx} ${y2 - dy}"/>${[.15, .3, .45, .6, .75, .9].map(t => { const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; return `<path d="M${x + dx} ${y + dy}L${x - dx} ${y - dy}" stroke-width="4"/>`; }).join('')}</g>`;
+    }
+    for (const [a, b] of Object.entries(SNAKES)) {
+      const [x1, y1] = pt(+a), [x2, y2] = pt(b);
+      svg += `<path d="M${x1} ${y1}C${x1 + 90} ${(y1 + y2) / 2 - 20} ${x2 - 90} ${(y1 + y2) / 2 + 20} ${x2} ${y2}" fill="none" stroke="#4a9d55" stroke-width="13" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="14" fill="#2f7a3b"/><circle cx="${x1 - 5}" cy="${y1 - 4}" r="3" fill="#fff"/><circle cx="${x1 + 5}" cy="${y1 - 4}" r="3" fill="#fff"/>`;
+    }
+    const pawns = s.players.map((p, i) => `<div id="pw-${p.id}" class="pawn${i === s.turn && s.status === 'berjalan' ? ' turn' : ''}" style="background:${COLORS[i % 10]};${this.place(p.pos, i)}" title="${esc(p.name)}">${esc(p.name.replace('Kelompok ', 'K').slice(0, 2))}</div>`).join('');
+    return `<div class="board" role="img" aria-label="Papan 20 petak. ${esc(s.players.map(p => p.name + ' di petak ' + p.pos).join(', '))}">${h}<svg viewBox="0 0 500 400" preserveAspectRatio="none">${svg}</svg>${pawns}</div><p class="mut">🪜 tangga naik · 🐍 ular turun · ${ZONES.map((z, i) => `${i * 5 + 1}–${i * 5 + 5} ${z}`).join(' · ')}</p>`;
+  },
+  place(pos, i) {
+    const c = pos ? this.cell(pos) : { col: 0, row: 3 };
+    return `left:${c.col * 20 + 2 + (i % 4) * 3.2}%;top:${c.row * 25 + 5 + Math.floor(i / 4) * 6 + (pos ? 0 : 6)}%`;
+  },
+  async roll(sid) {
+    if (this.busy) return;
+    Store.load(); let s = this.session(sid);
+    const i = s.turn, p = s.players[i];
+    if (s.status === 'selesai' || s.current || p.finished) return;
+    if (!this.deck(s).length) return UI.toast('Bank misi untuk pilihan ini kosong. Aktifkan misi terlebih dahulu.');
+    this.busy = true;
+    const dice = 1 + Math.floor(Math.random() * 6), wait = t => new Promise(r => setTimeout(r, t));
+    const box = $('#dicebox'); box?.classList.add('roll'); await wait(600); box?.classList.remove('roll');
+    if ($('#dice')) $('#dice').textContent = '⚀⚁⚂⚃⚄⚅'[dice - 1];
+    const step = async n => { const el = document.getElementById('pw-' + p.id); if (el) el.style.cssText += ';' + this.place(n, i); await wait(300); };
+    let pos = p.pos; const target = Math.min(20, pos + dice);
+    while (pos < target) await step(++pos);
+    const jump = LADDERS[pos] || SNAKES[pos];
+    if (jump) { UI.toast(LADDERS[pos] ? `Hore! Naik tangga ke petak ${jump} 🪜` : `Ups, turun ke petak ${jump} 🐍 Tetap semangat!`); await wait(400); pos = jump; await step(pos); }
+    Store.update(d => {
+      const s = d.sessions.find(x => x.id === sid);
+      if (s.current || s.turn !== i) return;
+      if (!s.started) { s.started = Date.now(); s.status = 'berjalan'; }
+      const deck = this.deck(s), used = new Set(s.records.map(r => r.mission.id)), want = deck[pos - 1];
+      // hindari soal yang sudah dipakai pemain lain agar tidak bisa dicontek
+      const m = !used.has(want.id) ? want : deck.find(x => !used.has(x.id) && x.level === want.level) || deck.find(x => !used.has(x.id)) || want;
+      s.players[i].pos = pos;
+      const rec = { id: uid(), playerId: p.id, tile: pos, dice, mission: m, openedAt: Date.now(), think: null, action: null, assess: null };
+      s.records.push(rec); s.current = rec.id;
+    });
+    this.busy = false; App.render();
+  },
+  shuffle(list, seed) { let h = 0; for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0; const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = (h >>> 8) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; },
+  grade(m, answer) {
+    const norm = t => t.toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim();
+    if (m.type === 'P') return { answer, at: Date.now(), status: 'auto', correct: answer === m.answer };
+    if (m.type === 'I' && m.answer.split(';').some(a => norm(a) === norm(answer))) return { answer, at: Date.now(), status: 'auto', correct: true };
+    return { answer, at: Date.now(), status: 'menunggu', correct: null }; // diverifikasi guru
+  },
+  /* jawaban selalu disimpan melalui fungsi ini; nilai guru tidak pernah disentuh */
+  submit(sid, rid, part, value, reason = '') {
+    Store.update(d => {
+      const s = d.sessions.find(x => x.id === sid), r = s.records.find(x => x.id === rid);
+      if (part === 'think') { if (r.think && r.think.status !== 'revisi') return; r.think = { ...this.grade(r.mission, value), reason, v: uid() }; }
+      else { if (r.action && r.action.status !== 'revisi') return; r.action = value === null ? { note: '(dilewati)', at: Date.now(), status: 'belum', v: uid() } : { note: value, at: Date.now(), status: 'menunggu', v: uid() }; }
+      if (s.current === rid && r.think && r.action) this.next(s);
+    });
+  },
+  next(s) {
+    s.current = null;
+    const p = s.players[s.turn]; if (p.pos >= 20) p.finished = true;
+    if (s.players.every(x => x.finished)) { s.status = 'selesai'; s.ended = Date.now(); return; }
+    do s.turn = (s.turn + 1) % s.players.length; while (s.players[s.turn].finished);
+  },
+  think(r, key) {
+    const m = r.mission, s0 = () => Store.data.sessions.find(x => x.records.some(y => y.id === r.id));
+    let input;
+    if (m.type === 'P') {
+      let opts = this.shuffle(m.options, r.id);
+      if (s0().difficulty === 'mudah' && opts.length > 2) { const drop = opts.find(o => o !== m.answer); opts = opts.filter(o => o !== drop); }
+      input = opts.map(o => `<label class="opt"><input type="radio" name="${key}" data-draft="${key}" value="${esc(o)}">${esc(o)}</label>`).join('');
+    } else input = m.type === 'I' ? `<input data-draft="${key}" aria-label="Jawaban" placeholder="Tulis jawaban singkat">` : `<textarea rows="3" data-draft="${key}" aria-label="Jawaban" placeholder="Jelaskan dengan kalimatmu sendiri"></textarea>`;
+    if (s0().difficulty === 'mudah' && m.type === 'I') input += `<p class="mut">💡 Petunjuk: jawaban diawali “${esc(m.answer.charAt(0))}”.</p>`;
+    if (s0().difficulty === 'menantang' && m.type !== 'U') input += `<textarea rows="2" data-draft="why-${r.id}" aria-label="Alasan" placeholder="Jelaskan alasanmu"></textarea>`;
+    return input;
+  },
+  missionCard(s, r, mine) {
+    const m = r.mission, k = 'ans-' + r.id;
+    let body;
+    if (!mine) body = `<p class="mut">Menunggu temanmu menyelesaikan misinya…</p>`;
+    else if (!r.think) body = `<h4>🧠 Think Mission <span class="tag">${QTYPE[m.type]}</span></h4><p><b>${esc(m.q)}</b></p>${this.think(r, k)}<button data-act="sendThink" data-id="${s.id}:${r.id}">Kirim jawaban</button>`;
+    else body = `<p>${r.think.correct === true ? '<span class="tag ok">Jawabanmu tepat! Hebat 🌟</span>' : r.think.correct === false ? '<span class="tag warn">Belum tepat, tidak apa-apa. Kita bahas setelah permainan selesai.</span>' : '<span class="tag">Jawaban terkirim, menunggu diperiksa guru</span>'}</p><h4>${CARD[m.card][1]} Action Mission · ${CARD[m.card][0]}</h4><p><b>${esc(m.action)}</b></p>${m.card === 'T' && s.mode === 'individu' ? '<p class="note">👥 Ajak satu teman untuk melakukannya bersamamu.</p>' : ''}${m.card === 'S' ? '<p class="note">🎁 Kejutan! +5 poin tambahan jika tantangan ini berhasil.</p>' : ''}<p class="mut">Indikator berhasil: ${esc(m.indicator)}</p><textarea rows="2" data-draft="act-${r.id}" aria-label="Catatan tantangan" placeholder="Ceritakan singkat apa yang kamu lakukan"></textarea><div class="row"><button class="ok" data-act="sendAction" data-id="${s.id}:${r.id}">Saya sudah mengerjakan ✔</button>${s.required ? '' : `<button class="sec" data-act="skipAction" data-id="${s.id}:${r.id}">Lewati</button>`}</div>`;
+    return `<div class="card mission ${s.subject}"><span class="tag subtag">Petak ${r.tile} · ${esc(m.topic)}</span> <span class="tag">${m.level}</span>${body}</div>`;
+  },
+  review(s, studentId) {
+    const ids = studentId ? s.players.filter(p => p.members.includes(studentId)).map(p => p.id) : s.players.map(p => p.id);
+    const seen = new Map(s.records.filter(r => ids.includes(r.playerId)).map(r => [r.mission.id, r.mission]));
+    return seen.size ? `<div class="card"><h3>📖 Pembahasan bersama</h3>${[...seen.values()].map(m => `<p><b>${esc(m.q)}</b><br>✅ ${esc(m.type === 'I' ? m.answer.split(';')[0] : m.answer)}</p>`).join('')}</div>` : '';
+  },
+  revisions(list) {
+    return list.filter(r => r.think?.status === 'revisi' || r.action?.status === 'revisi').map(r => `<div class="card mission ${r.s.subject}"><h3>✏️ Yuk perbaiki, ${esc(r.s.players.find(p => p.id === r.playerId)?.name)}</h3><p>${esc(r.assess?.note)}</p>${r.think?.status === 'revisi' ? `<p><b>${esc(r.mission.q)}</b></p>${this.think(r, 'ans-' + r.id)}<button data-act="sendThink" data-id="${r.s.id}:${r.id}">Kirim ulang jawaban</button>` : ''}${r.action?.status === 'revisi' ? `<p><b>${esc(r.mission.action)}</b></p><textarea data-draft="act-${r.id}" aria-label="Catatan tantangan"></textarea><button data-act="sendAction" data-id="${r.s.id}:${r.id}">Kirim ulang tantangan</button>` : ''}</div>`).join('');
+  },
+  end(s) {
+    s.records = s.records.filter(r => r.think || r.action);
+    s.status = 'selesai'; s.ended = Date.now(); s.current = null;
+  },
+  screen(s, studentId) {
+    const turn = s.players[s.turn], cur = s.records.find(r => r.id === s.current);
+    const mine = !studentId || s.device === 'bersama' || turn.members.includes(studentId);
+    let panel;
+    if (s.status === 'selesai') panel = `<div class="card"><h2>🎉 Permainan selesai</h2><p>Semua sudah berusaha dengan baik. Nilai tantangan dan uraian bertambah setelah diperiksa guru.</p></div>${this.review(s, studentId)}`;
+    else if (cur) panel = this.missionCard(s, cur, mine);
+    else panel = `<div class="card" id="dicebox" style="text-align:center"><h3>${s.online ? 'Ayo jalan, ' + esc(turn.name) + '!' : 'Giliran ' + esc(turn.name)}</h3><div class="dice" id="dice">🎲</div><p><button data-act="roll" data-id="${s.id}" ${mine ? '' : 'disabled'}>Lempar dadu</button></p>${mine ? '' : '<p class="mut">Tunggu giliranmu ya.</p>'}</div>`;
+    const scores = s.players.map((p, i) => `<div class="row"><span class="tag" style="background:${COLORS[i % 10]};color:#fff">${esc(p.name)}</span><span>petak ${p.pos}${s.online && i !== s.turn ? '' : ` · <b>${this.score(s, p.id)}</b> poin`}</span></div>`).join('');
+    if (!studentId) panel = this.revisions(s.records.map(r => ({ ...r, s }))) + panel;
+    return `<div class="row"><span class="tag subtag ${s.subject}">${SUBJECTS[s.subject][0]}</span><span class="tag">Kode ${s.code}</span><span class="tag">⏱ <span data-until="${s.id}"></span></span>${s.mode === 'kelompok' ? '<span class="tag">Mode kelompok</span>' : ''}</div><div class="play"><div>${this.board(s)}</div><div>${panel}<div class="card"><h4>Skor sementara</h4>${scores}</div></div></div>`;
+  }
+};
+ACT.roll = id => Game.roll(id);
+ACT.sendThink = id => { const [s, r] = id.split(':'), v = (drafts['ans-' + r] || '').trim(); if (!v) return UI.toast('Isi atau pilih jawaban dulu ya.'); const why = (drafts['why-' + r] || '').trim(), box = document.querySelector(`[data-draft="why-${r}"]`); if (box && !why) return UI.toast('Tulis alasanmu juga ya.'); Game.submit(s, r, 'think', v, why); App.render(); };
+ACT.sendAction = id => { const [s, r] = id.split(':'), v = (drafts['act-' + r] || '').trim(); if (!v) return UI.toast('Tulis sedikit apa yang kamu lakukan.'); Game.submit(s, r, 'action', v); UI.toast('Terkirim! Guru akan memeriksa.'); App.render(); };
+ACT.skipAction = id => { const [s, r] = id.split(':'); Game.submit(s, r, 'action', null); App.render(); };
+
+</script>
+<script>
+const MENU = [['dash', '📊 Dashboard'], ['kelas', '🏫 Manajemen Kelas'], ['siswa', '🧒 Manajemen Siswa'], ['bank', '📚 Bank Materi & Misi'], ['main', '🎲 Kelola Permainan'], ['live', '📡 Live Monitoring'], ['nilai', '📝 Penilaian & Asesmen'], ['analisis', '📈 Analisis Belajar'], ['laporan', '🗂️ Laporan'], ['atur', '⚙️ Pengaturan']];
+const G = { f: { grade: 5, subject: 'mat', topic: '', card: '', level: '', source: '', cls: '', q: '', ses: '' } };
+const classOf = id => Store.data.classes.find(c => c.id === id);
+const sel = (key, list, label) => `<div class="f"><label>${label}<select data-change="f" data-key="${key}">${UI.opts(list, G.f[key])}</select></label></div>`;
+ACT.f = (v, el) => { G.f[el.dataset.key] = el.dataset.key === 'grade' ? +v : v; if (['grade', 'subject'].includes(el.dataset.key)) G.f.topic = ''; App.render(); };
+const subjList = () => Object.entries(SUBJECTS).map(([k, v]) => [k, v[0]]);
+const sesLabel = s => `${s.code} · ${SUBJECTS[s.subject][0]} · ${classOf(s.classId)?.name || '-'}${s.demo ? ' (demo)' : ''}`;
+
+const Guru = {
+  login() {
+    const has = Store.data.teacher.pin;
+    return `<div class="wrap" style="max-width:460px"><div class="card"><h2>${has ? 'Masuk sebagai Guru' : 'Buat akun guru'}</h2>
+    ${has ? '' : '<label>Nama guru<input id="g-nama" data-draft="g-nama" autocomplete="off"></label><label>Nama sekolah<input id="g-sek" data-draft="g-sek" autocomplete="off"></label>'}
+    <label>PIN guru (minimal 6 angka)<input id="g-pw" type="password" inputmode="numeric" autocomplete="off" data-draft="g-pw"></label>
+    ${has ? '' : '<label>Ulangi PIN<input id="g-pw2" type="password" inputmode="numeric" autocomplete="off" data-draft="g-pw2"></label><label class="chk"><input type="checkbox" id="g-demo" data-draft="g-demo">Isi dengan data contoh untuk mencoba</label>'}
+    <p><button data-act="gLogin">${has ? 'Masuk' : 'Buat dan masuk'}</button></p><p class="mut">PIN mencegah siswa membuka portal guru di perangkat ini. Ini bukan pengamanan tingkat server, jadi rahasiakan PIN dan jangan simpan data sensitif.</p></div></div>`;
+  },
+  render(page) {
+    const p = MENU.some(m => m[0] === page) ? page : 'dash';
+    return `<div class="layout"><nav class="side">${MENU.map(([k, t]) => `<a href="#guru-${k}" class="${k === p ? 'on' : ''}">${t}</a>`).join('')}</nav><main>${this[p]()}</main></div>`;
+  },
+  dash() {
+    const d = Store.data, players = d.sessions.flatMap(s => s.players.map(p => ({ s, p })));
+    const all = d.classes.flatMap(c => c.students.map(st => Stats.student(st.id).overall)).filter(v => v != null);
+    const wait = d.sessions.flatMap(s => s.records.filter(r => Game.pending(r))).length;
+    const stat = (t, v) => `<div class="card stat"><span class="mut">${t}</span><b>${v}</b></div>`;
+    return `<h2>Halo, ${esc(d.teacher.name)}!</h2><div class="grid">${stat('Total kelas', d.classes.length)}${stat('Total siswa', d.classes.reduce((n, c) => n + c.students.length, 0))}${stat('Sesi permainan', d.sessions.length)}${stat('Rata-rata nilai', Stats.avg(all) ?? '–')}${stat('Selesai bermain', players.filter(x => x.p.finished).length)}${stat('Masih bermain', players.filter(x => !x.p.finished && x.s.status === 'berjalan').length)}</div>
+    ${wait ? `<div class="note">🔔 ${wait} kiriman menunggu penilaian. <a href="#guru-nilai">Periksa sekarang</a></div>` : ''}
+    <div class="card"><h3>Sesi terbaru</h3>${UI.table(['Kode', 'Mapel', 'Kelas', 'Status'], d.sessions.slice().reverse().slice(0, 6).map(s => [`<b>${s.code}</b>${s.demo ? ' <span class="tag">demo</span>' : ''}`, SUBJECTS[s.subject][0], esc(classOf(s.classId)?.name || '-'), s.status]))}</div>`;
+  },
+  kelas() {
+    return `<h2>Manajemen Kelas</h2><div class="card"><div class="row end"><div class="f"><label>Nama kelas<input id="k-nama" data-draft="k-nama" placeholder="mis. 4B Pelangi"></label></div><div class="f"><label>Tingkat<select id="k-grade" data-draft="k-grade">${UI.opts([[4, 'Kelas 4'], [5, 'Kelas 5'], [6, 'Kelas 6']])}</select></label></div><button data-act="addClass">Buat kelas</button></div></div>
+    <div class="grid">${Store.data.classes.map(c => `<div class="card"><h3>${esc(c.name)}</h3><p>Kelas ${c.grade} · ${c.students.length} siswa</p><p>Kode akses: <span class="tag" style="font-size:20px">${c.code}</span></p><div class="row"><button class="sm sec" data-act="copy" data-id="${c.code}">Salin kode</button><button class="sm sec" data-act="openClass" data-id="${c.id}">Kelola siswa</button><button class="sm sec" data-act="renameClass" data-id="${c.id}">Ubah nama</button><button class="sm bad" data-act="delClass" data-id="${c.id}">Hapus</button></div></div>`).join('')}</div>`;
+  },
+  siswa() {
+    const d = Store.data, c = classOf(G.f.cls) || d.classes[0];
+    if (!c) return `<h2>Manajemen Siswa</h2><p>Buat kelas terlebih dahulu di <a href="#guru-kelas">Manajemen Kelas</a>.</p>`;
+    G.f.cls = c.id;
+    const q = G.f.q.toLowerCase(), groups = {};
+    c.students.filter(s => (s.name + ' ' + s.group).toLowerCase().includes(q)).forEach(s => (groups[s.group || 'Tanpa kelompok'] ||= []).push(s));
+    return `<h2>Manajemen Siswa</h2><div class="card"><div class="row end">${sel('cls', d.classes.map(x => [x.id, x.name]), 'Kelas')}<div class="f"><label>Cari nama/kelompok<input data-change="f" data-key="q" value="${esc(G.f.q)}" placeholder="Ketik lalu Enter"></label></div></div>
+    <label>Tambah siswa (satu nama per baris; cukup nama panggilan)<textarea id="s-nama" data-draft="s-nama" rows="3"></textarea></label><div class="row end"><div class="f"><label>Kelompok (opsional)<input id="s-grp" data-draft="s-grp"></label></div><button data-act="addStudents" data-id="${c.id}">Tambahkan</button></div></div>
+    ${Object.entries(groups).map(([g, list]) => `<div class="card"><h3>${esc(g)} (${list.length})</h3>${UI.table(['Nama', 'Nilai', 'Aksi'], list.map(s => [esc(s.name), Stats.student(s.id).overall ?? '–', `<button class="sm sec" data-act="editStudent" data-id="${s.id}">Edit</button> <button class="sm bad" data-act="delStudent" data-id="${s.id}">Hapus</button>`]))}</div>`).join('') || '<p class="mut">Tidak ada siswa yang cocok.</p>'}`;
+  },
+  bank() {
+    const grades = [...new Set(Store.data.classes.map(c => c.grade))].sort();
+    if (!grades.length) return `<h2>Bank Misi</h2><p>Buat kelas dahulu. Materi ditampilkan sesuai tingkat kelas yang Anda kelola.</p>`;
+    if (!grades.includes(G.f.grade)) G.f.grade = grades[0];
+    const all = Store.missions(G.f.grade, G.f.subject);
+    const list = all.filter(m => (!G.f.topic || m.topic === G.f.topic) && (!G.f.card || m.card === G.f.card) && (!G.f.level || m.level === G.f.level) && (!G.f.source || (G.f.source === 'guru') === (m.source !== 'EDU KARYA')));
+    return `<h2>Bank Materi dan Misi</h2><div class="note">Konten disusun mengacu pada cakupan umum Fase ${G.f.grade === 4 ? 'B' : 'C'}. Belum diverifikasi terhadap CP/ATP resmi; mohon guru meninjau sebelum dipakai.</div>
+    <div class="card ${G.f.subject}"><div class="row">${sel('grade', grades.map(g => [g, 'Kelas ' + g]), 'Kelas')}${sel('subject', subjList(), 'Mata pelajaran')}${sel('topic', [['', 'Semua topik'], ...[...new Set(all.map(m => m.topic))].map(t => [t, t])], 'Topik')}${sel('card', [['', 'Semua jenis'], ...Object.entries(CARD).map(([k, v]) => [k, v[0]])], 'Jenis misi')}${sel('level', [['', 'Semua tingkat'], ...['Mudah', 'Sedang', 'Menantang'].map(x => [x, x])], 'Kesulitan')}${sel('source', [['', 'Semua sumber'], ['asli', 'EDU KARYA'], ['guru', 'Buatan guru']], 'Sumber')}</div>
+    <p><button data-act="gen">✨ Local Mission Generator / tambah misi</button> <button class="sec" data-act="review">⬇️ Lembar telaah 240 soal (CSV)</button> <span class="mut">${list.length} misi ditampilkan</span></p></div>
+    ${list.map(m => `<div class="card ${m.subject}"><span class="tag subtag">${esc(m.topic)}</span><span class="tag">${CARD[m.card][0]}</span><span class="tag">${QTYPE[m.type]}</span><span class="tag">${m.level}</span><span class="tag ${m.source === 'EDU KARYA' ? '' : 'ok'}">${esc(m.source)}</span>${Store.active(m) ? '' : '<span class="tag bad">Nonaktif</span>'}
+      <p><b>🧠 ${esc(m.q)}</b>${m.options ? '<br><span class="mut">' + m.options.map(esc).join(' · ') + '</span>' : ''}<br><span class="mut">Kunci/panduan: ${esc(m.answer)}</span></p><p>${CARD[m.card][1]} ${esc(m.action)}<br><span class="mut">Indikator: ${esc(m.indicator)}${m.points ? ` · Poin ${m.points.think ?? 'sesi'}+${m.points.action ?? 'sesi'}` : ''}</span></p>
+      <div class="row"><button class="sm sec" data-act="toggle" data-id="${m.id}">${Store.active(m) ? 'Nonaktifkan' : 'Aktifkan'}</button>${m.source === 'EDU KARYA' ? `<button class="sm sec" data-act="gen" data-id="copy:${m.id}">Salin & edit</button>` : `<button class="sm sec" data-act="gen" data-id="edit:${m.id}">Edit</button><button class="sm bad" data-act="delMission" data-id="${m.id}">Hapus</button>`}</div></div>`).join('') || '<p class="mut">Tidak ada misi dengan filter ini.</p>'}`;
+  },
+  main() {
+    const d = Store.data; if (!d.classes.length) return '<h2>Kelola Permainan</h2><p>Buat kelas dahulu.</p>';
+    const c = classOf(G.f.cls) || d.classes[0]; G.f.cls = c.id;
+    const topics = [...new Set(Store.missions(c.grade, G.f.subject).map(m => m.topic))];
+    if (!topics.includes(G.f.topic)) G.f.topic = '';
+    const o = (id, label, list, def) => `<div class="f"><label>${label}<select id="${id}" data-draft="${id}">${UI.opts(list, def)}</select></label></div>`;
+    const n = (id, label, def) => `<div class="f"><label>${label}<input type="number" min="0" id="${id}" data-draft="${id}" value="${def}"></label></div>`;
+    return `<h2>Kelola Permainan</h2><div class="card ${G.f.subject}"><h3>Buat sesi baru</h3><div class="row">${sel('cls', d.classes.map(x => [x.id, `${x.name} (kelas ${x.grade})`]), 'Kelas')}${sel('subject', subjList(), 'Mata pelajaran')}${sel('topic', [['', 'Semua topik (20 misi)'], ...topics.map(t => [t, t + ' (misi berulang)'])], 'Topik')}
+    ${o('m-mode', 'Mode', [['individu', 'Individu'], ['kelompok', 'Kelompok']])}${n('m-grp', 'Jumlah kelompok', 2)}${o('m-dev', 'Perangkat', [['bersama', 'Bergantian di satu layar'], ['masing', window.EK_ONLINE ? 'Tiap siswa di perangkatnya' : 'Tiap pemain di tabnya']], window.EK_ONLINE ? 'masing' : 'bersama')}${n('m-dur', 'Durasi (menit)', 30)}
+    ${o('m-diff', 'Kesulitan', [['standar', 'Standar'], ['mudah', 'Mudah (petunjuk, pilihan dikurangi)'], ['menantang', 'Menantang (wajib beri alasan)']])}${o('m-req', 'Tantangan', [['1', 'Wajib dikerjakan'], ['0', 'Boleh dilewati']])}${o('m-own', 'Misi buatan saya', [['0', 'Tidak dipakai'], ['1', 'Sisipkan di petak awal']])}${n('m-pt', 'Poin Think', 10)}${n('m-pa', 'Poin Action', 15)}${n('m-pb', 'Maks. bonus', 5)}</div>
+    <label>Siswa yang ikut (jumlah pemain individu = jumlah dicentang)</label><div class="row">${c.students.map(s => `<label class="chk"><input type="checkbox" class="m-st" value="${s.id}" data-draft="st-${s.id}" checked>${esc(s.name)}</label>`).join('') || '<span class="mut">Belum ada siswa.</span>'}</div>
+    <p class="row"><button class="sec" data-act="preview">👀 Preview materi</button><button data-act="addSession">Buat kode sesi</button></p></div>
+    <div class="card"><h3>Daftar sesi</h3>${UI.table(['Kode', 'Sesi', 'Status', 'Aksi'], d.sessions.slice().reverse().map(s => [`<b>${s.code}</b>`, esc(sesLabel(s)), s.status, `${s.status !== 'selesai' ? `<button class="sm" data-act="openBoard" data-id="${s.id}">Buka papan</button> <button class="sm sec" data-act="endSession" data-id="${s.id}">Akhiri</button>` : ''} <button class="sm sec" data-act="copy" data-id="${s.code}">Salin kode</button> <button class="sm bad" data-act="delSession" data-id="${s.id}">Hapus</button>`]))}</div>`;
+  },
+  papan() { return ''; },
+  live() {
+    const d = Store.data; if (!d.sessions.length) return '<h2>Live Monitoring</h2><p>Belum ada sesi.</p>';
+    const s = Game.session(G.f.ses) || d.sessions.slice().reverse().find(x => x.status === 'berjalan') || d.sessions[d.sessions.length - 1]; G.f.ses = s.id;
+    const rows = s.players.map((p, i) => {
+      const rs = s.records.filter(r => r.playerId === p.id), r = rs[rs.length - 1], [t, c] = Game.status(s, p);
+      const st = x => !x ? 'belum dikirim' : x.status === 'auto' ? (x.correct ? '✅ benar' : '↻ belum tepat') : x.status === 'dinilai' ? (x.correct ? '✅ benar' : '↻ belum tepat') : x.status;
+      return [`<b>${esc(p.name)}</b>`, `<span class="tag ${c}">${t}</span>`, p.pos, i === s.turn && s.status !== 'selesai' ? '🎯' : '', r ? esc(r.mission.q) : '–', r ? st(r.think) : '–', r ? (r.action?.status || 'belum dikirim') : '–', Game.score(s, p.id), s.current && r?.id === s.current ? `<span data-since="${r.openedAt}"></span>` : r?.action ? Math.round((r.action.at - r.openedAt) / 1000) + ' dtk' : '–', rs.filter(x => x.action && x.think).length, `<button class="sm sec" data-act="activity" data-id="${p.id}">Profil</button>${window.EK_ONLINE && s.device === 'masing' ? ` <button class="sm sec" data-act="release" data-id="${s.code}:${p.id}">Lepas perangkat</button>` : ''}`];
+    });
+    return `<h2>Live Monitoring</h2><div class="note">${window.EK_ONLINE ? '🟢 <b>Mode online:</b> data siswa dari perangkat lain diperbarui tiap beberapa detik.' : '⚠️ <b>Mode lokal:</b> pembaruan otomatis hanya antar-tab pada <b>browser dan perangkat yang sama</b>. Siswa di perangkat lain belum tersinkron.'}</div>
+    <div class="card"><div class="row">${sel('ses', d.sessions.map(x => [x.id, sesLabel(x)]), 'Sesi')}</div><p>Status: <b>${s.status}</b> · Sisa waktu <span data-until="${s.id}"></span> · <a href="#guru-nilai">Buka penilaian</a></p>${UI.table(['Nama', 'Status', 'Petak', 'Giliran', 'Pertanyaan', 'Jawaban', 'Tantangan', 'Skor', 'Waktu', 'Misi', ''], rows)}</div>`;
+  },
+  nilai() {
+    const d = Store.data; if (!d.sessions.length) return '<h2>Penilaian</h2><p>Belum ada sesi.</p>';
+    const items = d.sessions.flatMap(s => s.records.map(r => ({ s, r }))).filter(x => x.r.think || x.r.action).filter(x => !G.f.ses || x.s.id === G.f.ses);
+    items.sort((a, b) => (Game.pending(b.r) - Game.pending(a.r)) || (!b.r.assess - !a.r.assess) || b.r.openedAt - a.r.openedAt);
+    const lv = [['0', '— belum dinilai'], ['4', '4 Sangat Baik'], ['3', '3 Baik'], ['2', '2 Berkembang'], ['1', '1 Perlu Bimbingan']];
+    const form = ({ s, r }) => {
+      const a = r.assess || {}, k = 'n-' + r.id, p = s.players.find(x => x.id === r.playerId);
+      const pick = (f, label, list, cur) => `<div class="f"><label>${label}<select id="${k}-${f}" data-draft="${k}-${f}">${UI.opts(list, cur)}</select></label></div>`;
+      return `<div class="card ${s.subject}"><span class="tag subtag">${esc(p?.name)} · petak ${r.tile}</span><span class="tag">${s.code}</span>${Game.pending(r) ? '<span class="tag warn">Menunggu penilaian</span>' : r.assess ? '<span class="tag ok">Sudah dinilai</span>' : '<span class="tag">Belum dirubrik</span>'}
+      <p><b>🧠 ${esc(r.mission.q)}</b><br>Jawaban: “${esc(r.think?.answer ?? '-')}”${r.think?.reason ? `<br>Alasan: “${esc(r.think.reason)}”` : ''}<br><span class="mut">Kunci/panduan: ${esc(r.mission.answer)}</span></p><p>${CARD[r.mission.card][1]} ${esc(r.mission.action)}<br>Catatan siswa: “${esc(r.action?.note ?? '-')}”<br><span class="mut">Indikator: ${esc(r.mission.indicator)}</span></p>
+      <div class="row">${pick('think', 'Jawaban', [['', 'Belum diputuskan'], ['1', 'Benar'], ['0', 'Belum tepat']], r.think?.correct == null ? '' : +r.think.correct)}${pick('action', 'Tantangan', [['menunggu', 'Belum diputuskan'], ['berhasil', 'Selesai & berhasil'], ['belum', 'Belum berhasil']], r.action?.status)}${pick('k', 'Pengetahuan', lv, a.k || 0)}${pick('c', 'Kreativitas', lv, a.c || 0)}${pick('m', 'Komunikasi', lv, a.m || 0)}${pick('l', 'Kolaborasi', lv, a.l || 0)}<div class="f"><label>Bonus partisipasi (0–${s.points.bonus})<input type="number" min="0" max="${s.points.bonus}" id="${k}-b" data-draft="${k}-b" value="${a.bonus || 0}"></label></div></div>
+      ${p?.members.length > 1 ? `<label>Kontribusi tiap anggota (Kolaborasi)</label><div class="row">${p.members.map(id => pick('x' + id, esc(classOf(s.classId)?.students.find(x => x.id === id)?.name || '-'), lv, a.members?.[id] || 0)).join('')}</div>` : ''}
+      <label>Catatan / umpan balik<textarea rows="2" id="${k}-note" data-draft="${k}-note">${esc(a.note || '')}</textarea></label><p class="row"><button data-act="saveGrade" data-id="${s.id}:${r.id}">Simpan penilaian</button>${r.think && r.mission.type !== 'P' ? `<button class="sec" data-act="revise" data-id="${s.id}:${r.id}:think">Minta perbaiki jawaban</button>` : ''}${r.action ? `<button class="sec" data-act="revise" data-id="${s.id}:${r.id}:action">Minta ulangi tantangan</button>` : ''}</p></div>`;
+    };
+    return `<h2>Penilaian dan Asesmen</h2><div class="card"><div class="row">${sel('ses', [['', 'Semua sesi'], ...d.sessions.map(x => [x.id, sesLabel(x)])], 'Sesi')}</div><p class="mut">Uraian dan tantangan praktik hanya bernilai setelah Anda verifikasi. Kecepatan tidak mempengaruhi nilai. Menampilkan 25 teratas, yang menunggu didahulukan.</p></div>${items.slice(0, 25).map(form).join('') || '<p class="mut">Belum ada kiriman siswa.</p>'}`;
+  },
+  analisis() { return Analisis.page(); },
+  laporan() { return Laporan.page(); },
+  atur() {
+    const t = Store.data.teacher;
+    return `<h2>Pengaturan</h2><div class="card"><h3>Profil guru</h3><label>Nama<input id="p-nama" data-draft="p-nama" value="${esc(t.name)}"></label><label>Sekolah<input id="p-sek" data-draft="p-sek" value="${esc(t.school)}"></label><p><button data-act="saveProfile">Simpan</button></p></div>
+    <div class="card"><h3>Data</h3><p class="mut">${window.EK_ONLINE ? 'Data tersimpan di server Supabase, dengan salinan di browser ini.' : Adapter.persistent ? 'Data tersimpan di browser ini saja. Bisa hilang jika data browser dihapus, jadi unduh cadangan secara berkala.' : '⚠️ Penyimpanan browser tidak tersedia: data hilang saat halaman ditutup.'}</p><div class="row"><button class="sec" data-act="backup">Unduh cadangan (JSON)</button><button class="sec" data-act="reset">Isi data contoh</button><button class="bad" data-act="wipe">Kosongkan semua data</button></div><label>Pulihkan dari cadangan<input type="file" accept=".json" data-change="restore"></label></div>
+    <div class="card"><h3>Tahap pengembangan</h3><ol><li><b>Prototipe data demo (sekarang)</b></li><li>Penyempurnaan bank konten bersama guru</li><li>Backend (Supabase/Firebase): akun aman, hak akses di server, sinkron multi-perangkat</li><li>Uji kelayakan bersama guru dan siswa SD</li></ol></div>`;
+  }
+};
+
+const save = fn => { Store.update(fn); App.render(); };
+const hashPin = async pin => {
+  const txt = 'edukarya:' + pin;
+  if (globalThis.crypto?.subtle) return [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  let h = 5381; for (const c of txt) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return 'w' + h;
+};
+ACT.gLogin = async () => {
+  Store.load();
+  const pin = val('g-pw'), t = Store.data.teacher;
+  if (t.pin) { if (await hashPin(pin) !== t.pin) return UI.toast('PIN salah.'); }
+  else {
+    const name = val('g-nama'), school = val('g-sek'), demo = document.getElementById('g-demo').checked;
+    if (!name) return UI.toast('Isi nama guru.');
+    if (!/^\d{6,}$/.test(pin) || pin !== val('g-pw2')) return UI.toast('PIN minimal 6 angka dan kedua isian harus sama.');
+    const h = await hashPin(pin);
+    if (demo) Adapter.save(seed());
+    Store.update(d => d.teacher = { name, school, pin: h });
+  }
+  UI.clear('g-'); Session.set({ role: 'guru' }); App.go(App.route()[0] === 'guru' ? location.hash.slice(1) : 'guru-dash');
+};
+ACT.copy = code => navigator.clipboard?.writeText(code).then(() => UI.toast('Kode ' + code + ' disalin'), () => UI.toast('Kode: ' + code)) ?? UI.toast('Kode: ' + code);
+ACT.addClass = () => { const name = val('k-nama'); if (!name) return UI.toast('Isi nama kelas.'); UI.clear('k-nama'); save(d => d.classes.push({ id: uid(), name, grade: +val('k-grade'), code: newCode(), students: [] })); };
+ACT.openClass = id => { G.f.cls = id; App.go('guru-siswa'); };
+ACT.renameClass = id => { UI.clear('rn'); UI.modal(`<h3>Ubah nama kelas</h3><input id="rn" data-draft="rn" value="${esc(classOf(id).name)}"><p><button data-act="doRename" data-id="${id}">Simpan</button></p>`); };
+ACT.doRename = id => { const n = val('rn'); if (!n) return; UI.close(); save(d => d.classes.find(c => c.id === id).name = n); };
+ACT.delClass = id => UI.confirm('Hapus kelas beserta sesi dan nilainya?', () => Store.update(d => { d.classes = d.classes.filter(c => c.id !== id); d.sessions = d.sessions.filter(s => s.classId !== id); }));
+ACT.addStudents = cid => { const names = val('s-nama').split('\n').map(x => x.trim()).filter(Boolean), group = val('s-grp'); if (!names.length) return UI.toast('Isi nama siswa.'); UI.clear('s-'); save(d => names.forEach(name => d.classes.find(c => c.id === cid).students.push({ id: uid(), name, group }))); };
+const findStudent = (d, id) => d.classes.flatMap(c => c.students).find(s => s.id === id);
+ACT.editStudent = id => { const s = findStudent(Store.data, id); UI.clear('es-'); UI.modal(`<h3>Edit siswa</h3><label>Nama<input id="es-n" data-draft="es-n" value="${esc(s.name)}"></label><label>Kelompok<input id="es-g" data-draft="es-g" value="${esc(s.group)}"></label><p><button data-act="saveStudent" data-id="${id}">Simpan</button></p>`); };
+ACT.saveStudent = id => { const n = val('es-n'), g = val('es-g'); if (!n) return; UI.close(); save(d => Object.assign(findStudent(d, id), { name: n, group: g })); };
+ACT.delStudent = id => UI.confirm('Hapus data siswa ini?', () => Store.update(d => d.classes.forEach(c => c.students = c.students.filter(s => s.id !== id))));
+ACT.toggle = id => save(d => d.disabled.includes(id) ? d.disabled = d.disabled.filter(x => x !== id) : d.disabled.push(id));
+ACT.delMission = id => UI.confirm('Hapus misi buatan Anda?', () => Store.update(d => d.custom = d.custom.filter(m => m.id !== id)));
+
+const CONTEXT = {
+  'Lingkungan sekolah': ['di sekolahmu', 'Amati halaman atau ruang kelas'], 'Lingkungan tempat tinggal': ['di sekitar rumahmu', 'Ceritakan atau wawancarai keluarga'],
+  'Budaya lokal': ['dalam budaya daerahmu', 'Praktikkan atau gambarkan tradisi setempat'], 'Permasalahan sehari-hari': ['dalam kehidupan sehari-hari', 'Diskusikan solusi bersama teman'], 'Materi pembelajaran': ['pada pelajaran hari ini', 'Buat karya singkat']
+};
+ACT.gen = id => {
+  const [mode, mid] = (id || '').split(':'); UI.clear('mf-');
+  ACT.replaces = mode === 'copy' ? mid : mode === 'edit' ? Store.data.custom.find(x => x.id === mid)?.replaces : undefined;
+  const m = mid ? BASE.concat(Store.data.custom).find(x => x.id === mid) : { grade: G.f.grade, subject: G.f.subject, topic: '', q: '', action: '', indicator: '', answer: '', type: 'U', card: 'A', level: 'Sedang', points: null };
+  const grades = [...new Set(Store.data.classes.map(c => c.grade))].sort();
+  const s = (f, label, list, cur) => `<label>${label}<select id="mf-${f}" data-draft="mf-${f}">${UI.opts(list, cur)}</select></label>`;
+  const t = (f, label, cur, area) => `<label>${label}${area ? `<textarea rows="2" id="mf-${f}" data-draft="mf-${f}">${esc(cur)}</textarea>` : `<input id="mf-${f}" data-draft="mf-${f}" value="${esc(cur)}">`}</label>`;
+  UI.modal(`<h3>${mode === 'edit' ? 'Edit misi' : mode === 'copy' ? 'Salin misi ke bank saya' : 'Local Mission Generator'}</h3>
+  ${mode ? '' : `${s('ctx', 'Konteks lokal', Object.keys(CONTEXT).map(k => [k, k]))}<p><button class="sec" data-act="draft">Buat draf dari templat</button> <span class="mut">Templat biasa (bukan AI); sunting sesuai kebutuhan.</span></p>`}
+  <div class="row"><div class="f">${s('grade', 'Kelas', grades.map(g => [g, 'Kelas ' + g]), m.grade)}</div><div class="f">${s('subject', 'Mapel', subjList(), m.subject)}</div></div>
+  ${t('topic', 'Topik / materi', m.topic)}${t('q', 'Pertanyaan (Think)', m.q, 1)}${s('type', 'Bentuk', Object.entries(QTYPE), m.type)}${t('answer', 'Kunci. Pilihan ganda: jawaban benar dulu, pisahkan dengan ;', m.options ? m.options.join(';') : m.answer)}${t('action', 'Tantangan (Action)', m.action, 1)}${t('indicator', 'Indikator keberhasilan', m.indicator)}
+  <div class="row"><div class="f">${s('card', 'Kartu', Object.entries(CARD).map(([k, v]) => [k, v[0]]), m.card)}</div><div class="f">${s('level', 'Kesulitan', ['Mudah', 'Sedang', 'Menantang'].map(x => [x, x]), m.level)}</div><div class="f">${t('pt', 'Poin Think (kosong = ikut sesi)', mode === 'edit' ? m.points?.think ?? '' : '')}</div><div class="f">${t('pa', 'Poin Action (kosong = ikut sesi)', mode === 'edit' ? m.points?.action ?? '' : '')}</div></div>
+  <p><button data-act="saveMission" data-id="${mode === 'edit' ? mid : ''}">Simpan ke bank saya</button></p>`);
+};
+ACT.draft = () => {
+  const ctx = val('mf-ctx'), [where, act] = CONTEXT[ctx], topic = val('mf-topic') || SUBJECTS[val('mf-subject')][0];
+  const set = (f, v) => { drafts['mf-' + f] = v; document.getElementById('mf-' + f).value = v; };
+  set('topic', topic); set('q', `Temukan satu contoh ${topic} ${where}. Jelaskan mengapa itu contoh yang tepat.`); set('type', 'U');
+  set('answer', `Contoh nyata ${where} yang berkaitan dengan ${topic}, disertai alasan.`);
+  set('action', `${act} yang berkaitan dengan ${topic}, lalu sampaikan hasilnya.`); set('indicator', `Contoh sesuai konteks, alasan jelas, dan hasil disampaikan dengan santun.`);
+};
+ACT.saveMission = id => {
+  const f = k => val('mf-' + k), type = f('type'), list = f('answer').split(';').map(x => x.trim()).filter(Boolean);
+  if (!f('q') || !f('action') || !f('indicator') || !f('topic') || !list.length) return UI.toast('Lengkapi topik, pertanyaan, kunci, tantangan, dan indikator.');
+  if (type === 'P' && list.length < 2) return UI.toast('Pilihan ganda butuh minimal 2 pilihan, pisahkan dengan ;');
+  const m = { id: id || 'g-' + uid(), grade: +f('grade'), subject: f('subject'), topic: f('topic'), q: f('q'), type, options: type === 'P' ? list : null, answer: type === 'P' ? list[0] : f('answer'), action: f('action'), indicator: f('indicator'), card: f('card'), level: f('level'), points: f('pt') === '' && f('pa') === '' ? null : { ...(f('pt') !== '' && { think: +f('pt') }), ...(f('pa') !== '' && { action: +f('pa') }) }, replaces: ACT.replaces, source: 'Buatan guru' };
+  G.f.grade = m.grade; G.f.subject = m.subject; G.f.topic = ''; UI.close(); UI.toast('Misi disimpan di bank Anda.');
+  save(d => { const i = d.custom.findIndex(x => x.id === m.id); i < 0 ? d.custom.push(m) : d.custom[i] = m; });
+};
+const draftSession = () => ({ classId: G.f.cls, subject: G.f.subject, topic: G.f.topic, useCustom: val('m-own') === '1' });
+ACT.preview = () => { const deck = Game.deck(draftSession()); UI.modal(`<h3>Preview papan: kelas ${classOf(G.f.cls).grade} · ${SUBJECTS[G.f.subject][0]}</h3>${UI.table(['Petak', 'Topik', 'Think', 'Action'], deck.map((m, i) => [i + 1, esc(m.topic), esc(m.q), esc(m.action)]), 'Tidak ada misi aktif.')}`); };
+ACT.addSession = () => {
+  const c = classOf(G.f.cls), ids = [...document.querySelectorAll('.m-st:checked')].map(e => e.value), chosen = c.students.filter(s => ids.includes(s.id)), mode = val('m-mode');
+  if (!chosen.length) return UI.toast('Pilih minimal satu siswa.');
+  if (!Game.deck(draftSession()).length) return UI.toast('Tidak ada misi aktif.');
+  let players;
+  if (mode === 'kelompok') {
+    const n = Math.max(1, Math.min(10, +val('m-grp') || 2, chosen.length)), sorted = chosen.slice().sort((a, b) => (a.group || '').localeCompare(b.group || ''));
+    players = Array.from({ length: n }, (_, i) => { const mem = sorted.filter((_, j) => Math.floor(j * n / sorted.length) === i); return { id: 'k' + uid(), name: 'Kelompok ' + (i + 1), members: mem.map(s => s.id), pos: 0, finished: false }; });
+  } else players = chosen.map(s => ({ id: s.id, name: s.name, members: [s.id], pos: 0, finished: false }));
+  const code = newCode();
+  save(d => d.sessions.push({ id: uid(), code, ...draftSession(), grade: c.grade, mode, device: val('m-dev'), duration: Math.max(1, +val('m-dur') || 30), difficulty: val('m-diff'), required: val('m-req') === '1', points: { think: +val('m-pt'), action: +val('m-pa'), bonus: +val('m-pb') }, players, turn: 0, current: null, records: [], status: 'menunggu', created: Date.now(), started: null, ended: null }));
+  UI.modal(`<h3>Sesi dibuat 🎉</h3><p>Kode kelas <b style="font-size:24px">${c.code}</b><br>Kode sesi <b style="font-size:24px">${code}</b></p><p class="mut">Bagikan kedua kode kepada siswa.${window.EK_ONLINE ? ' Alamat untuk siswa: <b>' + esc(location.href.split('#')[0]) + '#siswa</b>' : ' Catatan: tanpa mode online, kode hanya berlaku di perangkat ini.'}</p>`);
+};
+ACT.openBoard = id => { UI.confirm('Buka papan untuk siswa? Portal guru dikunci dan perlu PIN untuk dibuka lagi.', () => { Session.set({ role: 'papan', sid: id }); App.go('papan-' + id); }); };
+ACT.endSession = id => UI.confirm('Akhiri sesi ini?', () => Store.update(d => { Game.end(d.sessions.find(x => x.id === id)); }));
+ACT.delSession = id => UI.confirm('Hapus sesi beserta nilainya?', () => Store.update(d => d.sessions = d.sessions.filter(s => s.id !== id)));
+ACT.saveGrade = id => {
+  const [sid, rid] = id.split(':'), k = 'n-' + rid + '-', v = f => val(k + f);
+  save(d => {
+    const s = d.sessions.find(x => x.id === sid), r = s.records.find(x => x.id === rid);
+    if (r.think && v('think') !== '') Object.assign(r.think, { correct: v('think') === '1', status: 'dinilai' });
+    if (r.action && v('action') !== 'menunggu') r.action.status = v('action');
+    r.assess = { k: +v('k'), c: +v('c'), m: +v('m'), l: +v('l'), bonus: Math.max(0, Math.min(s.points.bonus, +v('b') || 0)), note: v('note'), at: Date.now(), members: Object.fromEntries((s.players.find(p => p.id === r.playerId)?.members || []).map(m => [m, +v('x' + m)]).filter(x => x[1])) };
+  });
+  UI.clear('n-' + rid); UI.toast('Penilaian tersimpan.');
+};
+ACT.revise = id => {
+  const [sid, rid, part] = id.split(':'), note = val(`n-${rid}-note`);
+  save(d => { const r = d.sessions.find(x => x.id === sid).records.find(x => x.id === rid); r[part].status = 'revisi'; if (part === 'think') r.think.correct = null; r.assess = { ...(r.assess || { k: 0, c: 0, m: 0, l: 0, bonus: 0 }), note: note || 'Coba perbaiki lagi ya, kamu pasti bisa.', at: Date.now() }; });
+  UI.clear('n-' + rid); UI.toast('Permintaan perbaikan dikirim.');
+};
+ACT.activity = pid => {
+  const s = Game.session(G.f.ses), p = s.players.find(x => x.id === pid);
+  UI.modal(`<h3>Aktivitas ${esc(p.name)}</h3>${UI.table(['Petak', 'Pertanyaan', 'Jawaban', 'Tantangan'], s.records.filter(r => r.playerId === pid).map(r => [r.tile, esc(r.mission.q), esc(r.think?.answer ?? '–'), esc(r.action ? `${r.action.note} (${r.action.status})` : '–')]))}`);
+};
+ACT.saveProfile = () => { const n = val('p-nama'), sc = val('p-sek'); if (!n) return; save(d => d.teacher = { name: n, school: sc }); UI.toast('Profil disimpan.'); };
+ACT.backup = () => UI.download('edukarya-cadangan.json', new Blob([JSON.stringify(Store.data)], { type: 'application/json' }));
+ACT.restore = (_, el) => { const f = el.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); if (!d.classes || !d.sessions || !d.custom) throw 0; UI.confirm('Ganti semua data dengan cadangan ini?', () => Adapter.save(d)); }).catch(() => UI.toast('Berkas cadangan tidak valid.')); };
+ACT.reset = () => UI.confirm('Semua data diganti data contoh. Lanjutkan?', () => Store.reset(true));
+ACT.wipe = () => UI.confirm('Hapus semua kelas, sesi, nilai, dan misi buatan? PIN tetap.', () => Store.reset(false));
+ACT.review = () => {
+  const q = v => `"${String(v ?? '').replace(/^(?=[=+\-@])/, "'").replace(/"/g, '""')}"`;
+  const rows = [['Kelas', 'Mapel', 'Topik', 'No', 'Bentuk', 'Pertanyaan', 'Kunci/pilihan (benar pertama)', 'Tantangan', 'Indikator', 'Sesuai CP/ATP? (Ya/Tidak)', 'Kunci benar? (Ya/Tidak)', 'Catatan penelaah'],
+    ...BASE.map(m => [m.grade, SUBJECTS[m.subject][0], m.topic, m.no, QTYPE[m.type], m.q, m.options ? m.options.join(' | ') : m.answer, m.action, m.indicator, '', '', ''])];
+  UI.download('Lembar telaah soal EDU KARYA.csv', new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
+};
+
+</script>
+<script>
+const ASPEK = [['k', 'Pengetahuan'], ['c', 'Kreativitas'], ['m', 'Komunikasi'], ['l', 'Kolaborasi']];
+const Stats = {
+  avg(a) { return a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null; },
+  records(sid, filter = () => true) { return Store.data.sessions.filter(filter).flatMap(s => s.records.filter(r => s.players.find(p => p.id === r.playerId)?.members.includes(sid)).map(r => ({ ...r, s, assess: r.assess?.members?.[sid] ? { ...r.assess, l: r.assess.members[sid] } : r.assess }))); },
+  /* Skala 0-100. Pengetahuan = rata-rata (benar/salah Think) dan (rubrik level/4). Aspek lain = rubrik. Tanpa data = null. */
+  calc(rs) {
+    const out = {};
+    for (const [key] of ASPEK) {
+      const rub = this.avg(rs.filter(r => r.assess?.[key]).map(r => r.assess[key] * 25));
+      if (key === 'k') { const th = this.avg(rs.filter(r => r.think?.correct != null).map(r => r.think.correct ? 100 : 0)); out.k = this.avg([th, rub].filter(v => v != null)); }
+      else out[key] = rub;
+    }
+    out.evidence = rs.filter(r => r.think?.correct != null || r.assess?.k || r.assess?.c || r.assess?.m || r.assess?.l).length;
+    out.overall = out.evidence >= 3 ? this.avg(ASPEK.map(a => out[a[0]]).filter(v => v != null)) : null; // di bawah 3 bukti belum diberi nilai
+    out.done = rs.filter(r => r.think && r.action).length;
+    out.correct = rs.filter(r => r.think?.correct).length;
+    out.success = rs.filter(r => r.action?.status === 'berhasil').length;
+    const t = {};
+    rs.forEach(r => { const v = []; if (r.think?.correct != null) v.push(r.think.correct ? 100 : 0); if (r.action && ['berhasil', 'belum'].includes(r.action.status)) v.push(r.action.status === 'berhasil' ? 100 : 0); if (v.length) (t[`${SUBJECTS[r.s.subject][0]}: ${r.mission.topic}`] ||= []).push(...v); });
+    out.topics = Object.entries(t).filter(([, v]) => v.length >= 2).map(([name, v]) => [name, this.avg(v)]).sort((a, b) => a[1] - b[1]);
+    return out;
+  },
+  student(id, filter) { return this.calc(this.records(id, filter)); },
+  badges(id) {
+    const rs = this.records(id), st = this.calc(rs), rub = k => this.avg(rs.filter(r => r.assess?.[k]).map(r => r.assess[k])) ;
+    const mission = rs.filter(r => r.think?.correct && r.action?.status === 'berhasil').length;
+    return [['🔭', 'Knowledge Explorer', st.correct >= 3, '3 jawaban tepat'], ['💡', 'Creative Thinker', rub('c') >= 3, 'rubrik kreativitas rata-rata Baik'], ['🎤', 'Brave Speaker', rub('m') >= 3, 'rubrik komunikasi rata-rata Baik'], ['🤝', 'Great Collaborator', rub('l') >= 3, 'rubrik kolaborasi rata-rata Baik'], ['🏅', 'Mission Master', mission >= 5, '5 misi tuntas (Think dan Action)']];
+  },
+  advice(st) {
+    const a = [];
+    st.topics.filter(t => t[1] < 60).slice(0, 3).forEach(t => a.push(`Disarankan memberi penguatan pada “${t[0]}” dengan media konkret, contoh visual, dan latihan bertahap.`));
+    if (st.c != null && st.c < 70) a.push('Disarankan memberi tugas terbuka (gambar, karya, cerita) dengan beberapa cara penyelesaian.');
+    if (st.m != null && st.m < 70) a.push('Disarankan memberi kesempatan berbicara bertahap, mulai dari berpasangan sebelum di depan kelas.');
+    if (st.l != null && st.l < 70) a.push('Disarankan memberi aktivitas diskusi kelompok kecil dengan pembagian peran.');
+    if (st.overall == null) a.push('Belum cukup data penilaian untuk memberi saran.');
+    else if (!a.length) a.push('Capaian baik. Pertimbangkan misi pengayaan atau peran sebagai tutor sebaya.');
+    return a;
+  }
+};
+const level = v => v >= 85 ? 'Sangat Baik' : v >= 70 ? 'Baik' : v >= 55 ? 'Berkembang' : 'Perlu Bimbingan';
+const picked = () => { const c = classOf(G.f.cls) || Store.data.classes[0]; if (c) G.f.cls = c.id; const flt = s => s.classId === c?.id && (!G.f.rsub || s.subject === G.f.rsub); return { c, flt, rows: c ? c.students.map(st => ({ st, v: Stats.student(st.id, flt) })) : [] }; };
+G.f.rsub = ''; G.f.stu = '';
+const filters = () => `<div class="row">${sel('cls', Store.data.classes.map(x => [x.id, x.name]), 'Kelas')}${sel('rsub', [['', 'Semua mapel'], ...subjList()], 'Mata pelajaran')}</div>`;
+const Analisis = {
+  page() {
+    const { c, flt, rows } = picked(); if (!c) return '<h2>Analisis</h2><p>Buat kelas dahulu.</p>';
+    const scored = rows.filter(r => r.v.overall != null).map(r => r.v.overall);
+    const all = Stats.calc(c.students.flatMap(s => Stats.records(s.id, flt)));
+    const ses = Store.data.sessions.filter(flt), slots = ses.flatMap(s => s.records);
+    const complete = slots.length ? Math.round(slots.filter(r => r.think && r.action).length / slots.length * 100) : null;
+    const dist = ['Sangat Baik', 'Baik', 'Berkembang', 'Perlu Bimbingan'].map(l => [l, scored.filter(v => level(v) === l).length]);
+    const stu = c.students.find(s => s.id === G.f.stu) || c.students[0]; if (stu) G.f.stu = stu.id;
+    let ind = '';
+    if (stu) {
+      const v = Stats.student(stu.id, flt);
+      const growth = ses.map(s => [s, Stats.student(stu.id, x => x === s || x.id === s.id).overall]).filter(x => x[1] != null);
+      ind = `<div class="card"><h3>Analisis individu</h3><p class="mut">Nilai muncul setelah minimal 3 misi terbukti; penguasaan topik butuh minimal 2 bukti.</p><div class="row">${sel('stu', c.students.map(s => [s.id, s.name]), 'Siswa')}</div><p>Nilai keseluruhan <b>${v.overall ?? '–'}</b>${v.overall != null ? ' · ' + level(v.overall) : ''} · Misi selesai ${v.done} · Jawaban benar ${v.correct} · Tantangan berhasil ${v.success}</p>${ASPEK.map(([k, n]) => UI.bar(n, v[k])).join('')}
+      <p><b>Sudah dikuasai (≥75):</b> ${v.topics.filter(t => t[1] >= 75).map(t => `<span class="tag ok">${esc(t[0])}</span>`).join('') || '–'}<br><b>Perlu bimbingan (&lt;60):</b> ${v.topics.filter(t => t[1] < 60).map(t => `<span class="tag warn">${esc(t[0])}</span>`).join('') || '–'}</p><h4>Perkembangan per sesi</h4>${growth.map(([s, n]) => UI.bar(`${s.code} ${SUBJECTS[s.subject][0]}`, n, s.subject)).join('') || '<p class="mut">Belum ada.</p>'}<h4>Saran tindak lanjut</h4><ul>${Stats.advice(v).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    }
+    return `<h2>Analisis Hasil Belajar</h2><div class="card">${filters()}</div>${ses.some(x => x.records.some(r => Game.pending(r))) ? '<div class="note">Nilai masih <b>sementara</b>: ada kiriman yang belum Anda nilai. <a href="#guru-nilai">Periksa</a></div>' : ''}<div class="grid"><div class="card stat"><span class="mut">Rata-rata kelas</span><b>${Stats.avg(scored) ?? '–'}</b></div><div class="card stat"><span class="mut">Tertinggi / terendah</span><b>${scored.length ? Math.max(...scored) + ' / ' + Math.min(...scored) : '–'}</b></div><div class="card stat"><span class="mut">Misi dibuka yang dituntaskan</span><b>${complete == null ? '–' : complete + '%'}</b></div></div>
+    <div class="grid"><div class="card"><h3>Empat aspek</h3>${ASPEK.map(([k, n]) => UI.bar(n, all[k])).join('')}</div><div class="card"><h3>Distribusi capaian (jumlah siswa)</h3>${dist.map(([l, n]) => `<div class="bar"><span>${l}</span><i><b style="width:${scored.length ? n / scored.length * 100 : 0}%"></b></i><strong>${n}</strong></div>`).join('')}</div></div>
+    <div class="card"><h3>Materi dengan capaian terendah</h3>${all.topics.slice(0, 5).map(t => UI.bar(t[0], t[1])).join('') || '<p class="mut">Belum ada data.</p>'}</div>
+    <div class="card"><h3>Rekomendasi kelas</h3><ul>${Stats.advice(all).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="mut">Hanya bahan pertimbangan guru, bukan keputusan otomatis.</p></div>${ind}`;
+  }
+};
+const Laporan = {
+  data() {
+    const { c, rows, flt } = picked();
+    const head = ['Nama', 'Nilai', 'Pengetahuan', 'Kreativitas', 'Komunikasi', 'Kolaborasi', 'Misi', 'Benar', 'Tantangan', 'Capaian'];
+    const body = rows.map(({ st, v }) => [st.name, v.overall ?? '-', v.k ?? '-', v.c ?? '-', v.m ?? '-', v.l ?? '-', v.done, v.correct, v.success, v.overall == null ? '-' : level(v.overall)]);
+    const avg = i => Stats.avg(body.map(r => r[i]).filter(x => x !== '-')) ?? '-';
+    body.push(['Rata-rata kelas', avg(1), avg(2), avg(3), avg(4), avg(5), '', '', '', '']);
+    const ses = Store.data.sessions.filter(flt);
+    const history = ses.map(s => [new Date(s.created).toLocaleDateString('id-ID'), s.code, SUBJECTS[s.subject][0], s.mode, s.status, s.records.length]);
+    const subj = Object.entries(SUBJECTS).map(([k, v]) => [v[0], Stats.calc(c.students.flatMap(s => Stats.records(s.id, x => x.classId === c.id && x.subject === k))).overall ?? '-']);
+    const notes = ses.flatMap(s => s.records.filter(r => r.assess?.note).map(r => [s.players.find(p => p.id === r.playerId)?.name, s.code, r.mission.topic, r.assess.note]));
+    return { c, head, body, history, subj, notes };
+  },
+  page() {
+    if (!Store.data.classes.length) return '<h2>Laporan</h2><p>Buat kelas dahulu.</p>';
+    const d = this.data(), e = r => r.map(x => esc(x));
+    return `<h2>Laporan</h2><div class="card">${filters()}<p class="row"><button data-act="pdf">⬇️ Unduh PDF</button><button class="sec" data-act="csv">⬇️ Unduh CSV (Excel)</button></p></div>
+    <div class="card"><h3>Rekap nilai individu dan kelas (per aspek)</h3>${UI.table(d.head, d.body.map(e))}</div><div class="card"><h3>Rekap per mata pelajaran</h3>${UI.table(['Mapel', 'Nilai kelas'], d.subj.map(e))}</div>
+    <div class="card"><h3>Riwayat sesi</h3>${UI.table(['Tanggal', 'Kode', 'Mapel', 'Mode', 'Status', 'Misi dibuka'], d.history.map(e))}</div><div class="card"><h3>Catatan guru</h3>${UI.table(['Pemain', 'Sesi', 'Topik', 'Catatan'], d.notes.map(e))}</div><p class="mut">Grafik perkembangan per siswa ada di Analisis Belajar.</p>`;
+  }
+};
+const fname = (c, ext) => `Laporan EDU KARYA ${c.name.replace(/[^\p{L}\p{N} _-]/gu, '')}.${ext}`;
+ACT.csv = () => {
+  const d = Laporan.data();
+  const q = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s) && s !== '-') s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+  const rows = [['EDU KARYA - Rekap', d.c.name], d.head, ...d.body, [], ['Mapel', 'Nilai'], ...d.subj, [], ['Tanggal', 'Kode', 'Mapel', 'Mode', 'Status', 'Misi'], ...d.history, [], ['Pemain', 'Sesi', 'Topik', 'Catatan'], ...d.notes];
+  UI.download(fname(d.c, 'csv'), new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' }));
+};
+/* Pembuat PDF kecil (A4 mendatar, Helvetica) agar laporan bisa diunduh tanpa internet */
+function makePDF(blocks) {
+  const W = 842, H = 595, M = 36, pages = []; let ops = '', y = H - M;
+  const clean = t => String(t ?? '').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[–—]/g, '-').replace(/[^\x20-\xff]/g, '?').replace(/[\\()]/g, '\\$&');
+  const text = (t, x, yy, size, bold) => ops += `BT /F${bold ? 2 : 1} ${size} Tf ${x.toFixed(1)} ${yy.toFixed(1)} Td (${clean(t)}) Tj ET\n`;
+  const need = h => { if (y - h < M) { pages.push(ops); ops = ''; y = H - M; return true; } };
+  const wrap = (t, n) => { const out = ['']; String(t ?? '').split(/\s+/).forEach(w => { while (w.length > n) { out.push(w.slice(0, n)); w = w.slice(n); } const last = out[out.length - 1]; if ((last + ' ' + w).trim().length > n) out.push(w); else out[out.length - 1] = (last + ' ' + w).trim(); }); return out.filter(Boolean); };
+  for (const b of blocks) {
+    if (b.text) { need(b.size + 6); y -= b.size + 4; text(b.text, M, y, b.size, b.size > 10); continue; }
+    const total = b.widths.reduce((a, c) => a + c, 0), ws = b.widths.map(w => w / total * (W - 2 * M));
+    const row = (cells, bold) => {
+      const lines = cells.map((c, i) => wrap(c, Math.max(4, Math.floor((ws[i] - 6) / 4.6)))), h = Math.max(1, ...lines.map(l => l.length)) * 11 + 6;
+      if (need(h) && !bold) row(b.head, true);
+      let x = M; lines.forEach((l, i) => { l.forEach((t, j) => text(t, x + 3, y - 11 - j * 11, 8.5, bold)); x += ws[i]; });
+      y -= h; ops += `0.8 G ${M} ${y.toFixed(1)} m ${W - M} ${y.toFixed(1)} l S 0 G\n`;
+    };
+    need(50); row(b.head, true); b.body.forEach(r => row(r)); y -= 8;
+  }
+  pages.push(ops);
+  const obj = ['<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_, i) => `${5 + i * 2} 0 R`).join(' ')}] >>`,
+    ...['Helvetica', 'Helvetica-Bold'].map(f => `<< /Type /Font /Subtype /Type1 /BaseFont /${f} /Encoding /WinAnsiEncoding >>`)];
+  pages.forEach((p, i) => obj.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`, `<< /Length ${p.length} >>\nstream\n${p}endstream`));
+  let out = '%PDF-1.4\n'; const off = obj.map((o, i) => { const at = out.length; out += `${i + 1} 0 obj\n${o}\nendobj\n`; return at; });
+  const x = out.length; out += `xref\n0 ${obj.length + 1}\n0000000000 65535 f \n${off.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size ${obj.length + 1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+  return new Blob([Uint8Array.from(out, c => c.charCodeAt(0))], { type: 'application/pdf' });
+}
+ACT.pdf = () => {
+  const d = Laporan.data();
+  const table = (title, head, body, widths) => [{ text: title, size: 12 }, body.length ? { head, body, widths } : { text: 'Belum ada data.', size: 9 }];
+  UI.download(fname(d.c, 'pdf'), makePDF([{ text: 'EDU KARYA - Laporan Hasil Belajar', size: 16 }, { text: `Kelas: ${d.c.name} | Guru: ${Store.data.teacher.name} | ${Store.data.teacher.school}`, size: 10 }, { text: `Dicetak: ${new Date().toLocaleDateString('id-ID')} | Skala 0-100 | "-" = belum cukup data`, size: 10 },
+    ...table('Rekap nilai', d.head, d.body, [16, 7, 11, 10, 10, 10, 6, 6, 9, 13]), ...table('Per mata pelajaran', ['Mapel', 'Nilai'], d.subj, [3, 1]), ...table('Riwayat sesi', ['Tanggal', 'Kode', 'Mapel', 'Mode', 'Status', 'Misi'], d.history, [2, 1, 3, 2, 2, 1]), ...table('Catatan guru', ['Pemain', 'Sesi', 'Topik', 'Catatan'], d.notes, [2, 1, 3, 6])]));
+};
+
+</script>
+<script>
+const Siswa = {
+  step: 1, cls: null, sid: null,
+  auth() { const a = Session.get(); return a?.role === 'siswa' ? a : null; },
+  login() {
+    const c = classOf(this.cls);
+    return `<div class="wrap" style="max-width:480px"><div class="card"><h2>Halo, Petualang! 🧭</h2><p class="mut">Kami hanya memakai namamu. Tidak perlu data pribadi lain.</p>
+    ${!c ? `<label>Kode kelas<input id="j-kelas" data-draft="j-kelas" placeholder="contoh: KLS5A"></label><p><button data-act="joinClass">Lanjut</button></p>`
+        : `<p>Kelas <b>${esc(c.name)}</b></p><label>Pilih namamu<select id="j-nama" data-draft="j-nama">${UI.opts([['', '— pilih —'], ...c.students.map(s => [s.id, s.name])])}</select></label><label>Kode sesi permainan<input id="j-sesi" data-draft="j-sesi" placeholder="contoh: MAIN5"></label><p class="row"><button data-act="joinSession">Masuk</button><button class="sec" data-act="backClass">Ganti kelas</button></p>`}
+    ${Store.data.sessions.some(x => x.code === 'MAIN5') ? '<div class="note">Data contoh: kode kelas <b>KLS5A</b>, kode sesi <b>MAIN5</b>.</div>' : '<p class="mut">Minta kode kelas dan kode sesi kepada gurumu.</p>'}</div></div>`;
+  },
+  me() {
+    const a = this.auth(), c = a && classOf(a.classId), st = c?.students.find(s => s.id === a.studentId), s = a && Game.session(a.sessionId);
+    return st && s ? { a, c, st, s, p: s.players.find(p => p.members.includes(st.id)) } : null;
+  },
+  render(page) {
+    const m = this.me(); if (!m) return this.login();
+    const tabs = `<div class="row" style="margin-bottom:12px"><a class="btn" href="#siswa">Beranda</a><a class="btn" href="#siswa-main">🎲 Bermain</a><a class="btn" href="#petunjuk">Petunjuk</a></div>`;
+    return `<div class="wrap">${tabs}${page === 'main' ? Game.screen(m.s, m.st.id) : this.home(m)}</div>`;
+  },
+  home({ c, st, s, p }) {
+    const v = Stats.student(st.id), mine = Store.data.sessions.filter(x => x.players.some(q => q.members.includes(st.id)));
+    const points = mine.reduce((t, x) => t + Game.score(x, x.players.find(q => q.members.includes(st.id)).id), 0);
+    const recs = Stats.records(st.id);
+    const revisi = recs.filter(r => r.think?.status === 'revisi' || r.action?.status === 'revisi');
+    const notes = recs.filter(r => r.assess?.note).slice(-4).reverse();
+    return `<div class="card ${s.subject}"><h2>Hai, ${esc(st.name)}! 👋</h2><p>Kelas ${esc(c.name)} · <span class="tag subtag">${SUBJECTS[s.subject][0]}</span> · Guru: ${esc(Store.data.teacher.name)}</p><a class="btn" href="#siswa-main" style="font-size:22px;padding:14px 30px">MULAI BERMAIN</a></div>
+    <div class="grid"><div class="card stat"><span class="mut">Total poin</span><b>${points}</b></div><div class="card stat"><span class="mut">Misi selesai</span><b>${v.done}</b></div><div class="card"><span class="mut">Progres papan</span>${UI.bar('Petak ' + p.pos + '/20', p.pos * 5)}</div></div>
+    ${Game.revisions(revisi)}
+    <div class="card"><h3>Lencanaku</h3><div class="grid">${Stats.badges(st.id).map(([i, n, got, how]) => `<div class="card" style="text-align:center;${got ? '' : 'opacity:.6'}"><div style="font-size:36px">${i}</div><b>${n}</b><div class="mut">${got ? 'Diraih! Bagus sekali.' : 'Sedang menuju: ' + how}</div></div>`).join('')}</div></div>
+    <div class="card"><h3>Perkembangan belajarku</h3>${ASPEK.map(([k, n]) => UI.bar(n, v[k])).join('')}<h4>Umpan balik guru</h4>${notes.map(r => `<p>💬 ${esc(r.assess.note)} <span class="mut">(${esc(r.mission.topic)})</span></p>`).join('') || '<p class="mut">Belum ada umpan balik.</p>'}</div>
+    <div class="card"><h3>Riwayat permainan</h3>${UI.table(['Tanggal', 'Mapel', 'Poin', 'Status'], mine.map(x => [new Date(x.created).toLocaleDateString('id-ID'), SUBJECTS[x.subject][0], Game.score(x, x.players.find(q => q.members.includes(st.id)).id), x.status]))}</div>`;
+  }
+};
+ACT.joinClass = () => { const c = Store.load().classes.find(x => x.code === val('j-kelas').toUpperCase()); if (!c) return UI.toast('Kode kelas tidak ditemukan di perangkat ini.'); Siswa.cls = c.id; App.render(); };
+ACT.backClass = () => { Siswa.cls = null; App.render(); };
+ACT.joinSession = () => {
+  const sid = val('j-nama'), s = Store.load().sessions.find(x => x.code === val('j-sesi').toUpperCase() && x.classId === Siswa.cls);
+  if (!sid) return UI.toast('Pilih namamu dulu.');
+  if (!s) return UI.toast('Kode sesi tidak ditemukan untuk kelas ini.');
+  if (!s.players.some(p => p.members.includes(sid))) return UI.toast('Namamu belum terdaftar di sesi ini. Tanyakan gurumu.');
+  Session.set({ role: 'siswa', classId: s.classId, studentId: sid, sessionId: s.id }); App.go('siswa');
+};
+
+</script>
+<script>
+/* Mode online (Supabase). Tidak aktif bila config.js kosong. */
+(() => {
+  const CFG = window.EK_CONFIG;
+  if (!CFG?.url || !CFG?.key) return;
+  window.EK_ONLINE = true;
+  const base = CFG.url.replace(/\/+$/, '');
+  const ss = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const role = () => Session.get()?.role;
+  const isTeacher = () => ['guru', 'papan'].includes(role());
+
+  async function api(path, { method = 'GET', body, jwt, prefer } = {}) {
+    const h = { apikey: CFG.key, 'Content-Type': 'application/json' };
+    if (jwt) h.Authorization = 'Bearer ' + jwt;
+    if (prefer) h.Prefer = prefer;
+    const r = await fetch(base + path, { method, headers: h, body: body && JSON.stringify(body) });
+    const t = await r.text();
+    if (!r.ok) throw Object.assign(new Error(t), { status: r.status });
+    return t ? JSON.parse(t) : null;
+  }
+  const rpc = (n, a) => api('/rest/v1/rpc/' + n, { method: 'POST', body: a });
+  async function jwt() {
+    let a = ss.get('ek.jwt');
+    if (!a) throw new Error('belum masuk');
+    if (Date.now() > a.exp - 6e4) {
+      const r = await api('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: a.refresh } });
+      a = keep(r);
+    }
+    return a.token;
+  }
+  const keep = r => { const a = { token: r.access_token, refresh: r.refresh_token, exp: Date.now() + r.expires_in * 1000 }; ss.set('ek.jwt', a); return a; };
+  const rest = async (path, o = {}) => api('/rest/v1/' + path, { ...o, jwt: await jwt() });
+  const upsert = (table, conflict, row) => rest(`${table}?on_conflict=${conflict}`, { method: 'POST', body: row, prefer: 'resolution=merge-duplicates,return=minimal' });
+
+  /* ---------- penyimpanan ---------- */
+  const localLoad = Adapter.load.bind(Adapter), localSave = Adapter.save.bind(Adapter);
+  Adapter.key = 'edukarya.online';
+  let dirty = false, ready = false, applying = false, studentDirty = false;
+  Adapter.load = () => role() === 'siswa' ? Adapter.mem : localLoad();
+  Adapter.save = d => {
+    if (role() === 'siswa') { Adapter.mem = d; if (!applying) { studentDirty = true; setTimeout(sync, 0); } return; }
+    localSave(d);
+    if (!applying && isTeacher() && ready) { dirty = true; setTimeout(sync, 0); }
+  };
+  const apply = d => { applying = true; Adapter.save(d); applying = false; Store.data = d; };
+
+  /* ---------- gabungan permainan siswa + nilai guru ---------- */
+  function overlay(rec, rv) {
+    const r = { ...rec, assess: rv?.assess || null };
+    for (const part of ['think', 'action']) if (r[part] && rv?.[part] && rv[part].v === r[part].v) r[part] = { ...r[part], ...rv[part] };
+    return r;
+  }
+  function reviewOf(r) {
+    const o = {};
+    if (r.assess) o.assess = r.assess;
+    if (r.think && ['dinilai', 'revisi'].includes(r.think.status)) o.think = { v: r.think.v, status: r.think.status, correct: r.think.correct };
+    if (r.action && ['berhasil', 'belum', 'revisi'].includes(r.action.status)) o.action = { v: r.action.v, status: r.action.status };
+    return o;
+  }
+
+  /* ---------- guru ---------- */
+  const sent = new Map(), codes = new Set();
+  const changed = (k, v) => { const j = JSON.stringify(v); if (sent.get(k) === j) return false; return j; };
+  async function once(k, v, fn) { const j = changed(k, v); if (j) { await fn(); sent.set(k, j); } }
+
+  async function push() {
+    const d = Store.load();
+    const { pin, ...teacher } = d.teacher;
+    const doc = { teacher, classes: d.classes, custom: d.custom, disabled: d.disabled };
+    await once('doc', doc, () => upsert('ek_teacher', 'owner', { data: doc }));
+    for (const s of d.sessions) {
+      const c = d.classes.find(x => x.id === s.classId); if (!c) continue;
+      if (!s.deck) { s.deck = Game.deck(s); applying = true; localSave(d); applying = false; }
+      const shared = s.device === 'bersama';
+      const ids = new Set(s.players.flatMap(p => p.members));
+      const { records, ...def } = s;
+      Object.assign(def, { className: c.name, classCode: c.code, grade: c.grade, teacherName: d.teacher.name, students: c.students.filter(x => ids.has(x.id)).map(x => ({ id: x.id, name: x.name })) });
+      if (!shared) { def.players = s.players.map(p => ({ ...p, pos: 0, finished: false })); Object.assign(def, { turn: 0, current: null, started: null, status: s.closed ? 'selesai' : 'menunggu' }); }
+      await once('s:' + s.code, def, () => upsert('ek_session', 'code', { code: s.code, class_code: c.code, def }));
+      codes.add(s.code);
+      for (const p of s.players) {
+        const mine = records.filter(r => r.playerId === p.id);
+        const review = Object.fromEntries(mine.map(r => [r.id, reviewOf(r)]).filter(x => Object.keys(x[1]).length));
+        const row = { code: s.code, player: p.id };
+        if (shared) row.play = { pos: p.pos, finished: p.finished, started: s.started, records: mine.map(({ assess, ...r }) => r) };
+        if (Object.keys(review).length) row.review = review;
+        if (row.play || row.review) await once(`p:${s.code}:${p.id}`, row, () => upsert('ek_play', 'code,player', row));
+      }
+    }
+    for (const code of [...codes]) if (!d.sessions.some(s => s.code === code)) {
+      await rest(`ek_session?code=eq.${encodeURIComponent(code)}`, { method: 'DELETE' }); codes.delete(code);
+      [...sent.keys()].filter(k => k === 's:' + code || k.startsWith(`p:${code}:`)).forEach(k => sent.delete(k));
+    }
+  }
+
+  async function pull() {
+    const [docs, sessions, plays] = await Promise.all([rest('ek_teacher?select=data'), rest('ek_session?select=code,def'), rest('ek_play?select=code,player,play,review')]);
+    if (dirty) return false;
+    const local = Store.load(), doc = docs[0]?.data || emptyData();
+    const d = { teacher: doc.teacher, classes: doc.classes, custom: doc.custom, disabled: doc.disabled };
+    d.sessions = sessions.map(({ code, def }) => {
+      const s = { ...def }, mine = plays.filter(p => p.code === code);
+      s.records = mine.flatMap(p => (p.play.records || []).map(r => overlay(r, p.review[r.id])));
+      s.players = def.players.map(p => { const x = mine.find(m => m.player === p.id)?.play; return x && 'pos' in x ? { ...p, pos: x.pos, finished: x.finished } : p; });
+      if (s.device !== 'bersama') {
+        const st = mine.map(p => p.play.started).filter(Boolean);
+        s.started = st.length ? Math.min(...st) : null;
+        s.closed = def.status === 'selesai';
+        s.status = s.closed || s.players.every(p => p.finished) ? 'selesai' : s.records.length ? 'berjalan' : 'menunggu';
+      }
+      codes.add(code); return s;
+    }).sort((a, b) => a.created - b.created);
+    if (JSON.stringify(d) === JSON.stringify(local)) return false;
+    const before = new Set(local.sessions.flatMap(s => s.records.filter(r => Game.pending(r)).map(r => r.id)));
+    if (ready && d.sessions.some(s => s.records.some(r => Game.pending(r) && !before.has(r.id)))) UI.toast('🔔 Ada kiriman baru yang menunggu penilaian.');
+    apply(d); return true;
+  }
+
+  /* ---------- siswa ---------- */
+  const playOf = s => {
+    const me = s.players[s.turn];
+    return { pos: me.pos, finished: me.finished, started: s.myStart || (s.records.length ? (s.myStart = Date.now()) : null), current: s.current, records: s.records.map(({ assess, ...r }) => r) };
+  };
+  async function pushStudent() {
+    const a = Session.get(), s = Store.data.sessions[0]; if (!s) return;
+    const ok = await rpc('ek_save', { p_class: a.cc, p_code: a.code, p_player: a.playerId, p_token: a.token, p_play: playOf(s) });
+    if (!ok) UI.toast('Sesi sudah ditutup guru, langkah terakhir tidak tersimpan.');
+  }
+  async function pullStudent() {
+    const a = Session.get();
+    const st = await rpc('ek_state', { p_class: a.cc, p_code: a.code, p_player: a.playerId, p_token: a.token });
+    if (studentDirty || Game.busy) return false;
+    if (!st) { Session.set(null); Adapter.mem = null; UI.toast('Sesi tidak tersedia lagi. Tanyakan gurumu.'); return true; }
+    const def = st.def, play = st.play || {};
+    const turn = def.players.findIndex(p => p.id === a.playerId);
+    const players = def.players.map(p => { const o = st.others.find(x => x.id === p.id); return o?.pos != null ? { ...p, pos: o.pos, finished: o.finished } : p; });
+    const s = { ...def, online: true, device: 'masing', players, turn, current: play.current || null, myStart: play.started || null, started: st.started, records: (play.records || []).map(r => overlay(r, st.review?.[r.id])) };
+    const over = def.status === 'selesai' || players[turn].finished || (s.started && !Game.remaining(s));
+    s.status = over ? 'selesai' : s.records.length ? 'berjalan' : 'menunggu';
+    if (over) s.current = null;
+    const d = { teacher: { name: def.teacherName }, classes: [{ id: def.classId, name: def.className, grade: def.grade, code: def.classCode, students: def.students }], sessions: [s], custom: [], disabled: [] };
+    if (JSON.stringify(d) === JSON.stringify(Adapter.mem)) return false;
+    apply(d); return true;
+  }
+
+  /* ---------- putaran sinkron ---------- */
+  let running = false, warned = 0;
+  async function sync() {
+    if (running) return;
+    const r = role(); if (!r) return;
+    running = true;
+    try {
+      let redraw = false;
+      if (r === 'siswa') {
+        if (studentDirty) { studentDirty = false; try { await pushStudent(); } catch (e) { studentDirty = true; throw e; } }
+        else redraw = await pullStudent();
+      } else if (ss.get('ek.jwt')) {
+        if (dirty) { dirty = false; try { await push(); } catch (e) { dirty = true; throw e; } }
+        else { redraw = await pull(); if (!ready) { ready = true; redraw = true; } }
+      }
+      if (redraw && !Game.busy && !$('#modal').innerHTML) App.render();
+    } catch (e) {
+      if (Date.now() - warned > 15000) { warned = Date.now(); UI.toast('⚠️ Belum tersambung ke server. Mencoba lagi…'); console.warn(e.message); }
+    } finally { running = false; }
+    if (dirty || studentDirty) setTimeout(sync, 1500);
+  }
+  setInterval(sync, 3500); setTimeout(sync, 50);
+
+  /* ---------- permainan: siswa berjalan sendiri-sendiri ---------- */
+  const localNext = Game.next.bind(Game), localDeck = Game.deck.bind(Game), localEnd = Game.end.bind(Game);
+  Game.deck = s => s.deck || localDeck(s);
+  Game.end = s => { s.closed = true; localEnd(s); };
+  Game.next = s => {
+    if (s.device === 'bersama') return localNext(s);
+    s.current = null; const p = s.players[s.turn];
+    if (p.pos >= 20) { p.finished = true; s.status = 'selesai'; }
+  };
+
+  /* ---------- masuk ---------- */
+  const offlineGuru = Guru.render.bind(Guru);
+  Guru.render = page => ready || !isTeacher() ? offlineGuru(page) : '<div class="wrap"><p>Mengambil data dari server…</p></div>';
+  Guru.login = () => `<div class="wrap" style="max-width:460px"><div class="card"><h2>Masuk sebagai Guru</h2><label>Email<input id="g-email" type="email" data-draft="g-email"></label><label>Kata sandi<input id="g-pw" type="password" data-draft="g-pw"></label><p><button data-act="gLogin">Masuk</button></p><p class="mut">Akun guru dibuat oleh pengelola di Supabase.</p></div></div>`;
+  ACT.gLogin = async () => {
+    try { keep(await api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: val('g-email'), password: val('g-pw') } })); }
+    catch (e) { return UI.toast(e.status === 400 ? 'Email atau kata sandi salah.' : 'Tidak bisa menghubungi server. Periksa config.js dan internet.'); }
+    UI.clear('g-'); ready = false; sent.clear(); codes.clear(); Session.set({ role: 'guru' });
+    if (App.route()[0] === 'guru' || App.route()[0] === 'papan') App.render(); else App.go('guru-dash');
+    sync();
+  };
+  const token = () => { const a = new Uint8Array(16); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); };
+  let found = null;
+  Siswa.login = () => `<div class="wrap" style="max-width:480px"><div class="card"><h2>Halo, Petualang! 🧭</h2><p class="mut">Kami hanya memakai nama panggilanmu.</p>
+    ${!found ? `<label>Kode kelas<input id="j-kelas" data-draft="j-kelas" autocomplete="off"></label><label>Kode sesi permainan<input id="j-sesi" data-draft="j-sesi" autocomplete="off"></label><p><button data-act="joinClass">Lanjut</button></p>`
+      : `<p>Kelas <b>${esc(found.def.className)}</b> · ${SUBJECTS[found.def.subject][0]} · Guru: ${esc(found.def.teacherName)}</p><label>Pilih namamu<select id="j-nama" data-draft="j-nama">${UI.opts([['', '— pilih —'], ...found.def.students.map(s => [s.id, s.name])])}</select></label><p class="row"><button data-act="joinSession">Masuk</button><button class="sec" data-act="backClass">Ganti kode</button></p>`}</div></div>`;
+  ACT.joinClass = async () => {
+    const cc = val('j-kelas').toUpperCase(), code = val('j-sesi').toUpperCase();
+    try { const def = await rpc('ek_join', { p_class: cc, p_code: code }); if (!def) return UI.toast('Kode kelas atau kode sesi tidak ditemukan.'); found = { cc, code, def }; App.render(); }
+    catch (e) { UI.toast('Tidak bisa menghubungi server.'); }
+  };
+  ACT.backClass = () => { found = null; App.render(); };
+  ACT.joinSession = async () => {
+    const sid = val('j-nama'), p = found?.def.players.find(x => x.members.includes(sid));
+    if (!p) return UI.toast('Pilih namamu dulu.');
+    const k = `ek.tok.${found.code}.${p.id}`; let t; try { t = localStorage.getItem(k); } catch (e) {}
+    t ||= token(); try { localStorage.setItem(k, t); } catch (e) {}
+    try {
+      const ok = await rpc('ek_claim', { p_class: found.cc, p_code: found.code, p_player: p.id, p_token: t });
+      if (!ok) return UI.toast('Nama ini sedang dipakai di perangkat lain. Minta guru melepasnya.');
+    } catch (e) { return UI.toast('Tidak bisa menghubungi server.'); }
+    Adapter.mem = null;
+    Session.set({ role: 'siswa', cc: found.cc, code: found.code, playerId: p.id, token: t, classId: found.def.classId, studentId: sid, sessionId: found.def.id });
+    found = null; App.go('siswa'); sync();
+  };
+  const me = Siswa.me.bind(Siswa);
+  Siswa.me = () => Siswa.auth() && !Adapter.mem ? null : me();
+  const login = Siswa.login;
+  Siswa.login = () => Siswa.auth() ? '<div class="wrap"><p>Memuat permainanmu…</p></div>' : login();
+  ACT.release = async id => {
+    const [code, player] = id.split(':');
+    try { await rest(`ek_play?code=eq.${encodeURIComponent(code)}&player=eq.${encodeURIComponent(player)}`, { method: 'PATCH', body: { token: null }, prefer: 'return=minimal' }); UI.toast('Nama dilepas, siswa bisa masuk dari perangkat lain.'); }
+    catch (e) { UI.toast('Gagal melepas nama.'); }
+  };
+  window.EK_wrapLogout = () => {
+    const real = ACT.logout;
+    ACT.logout = () => { if (dirty || studentDirty) { sync(); return UI.toast('Masih menyimpan, coba lagi sebentar.'); } ss.set('ek.jwt', null); ready = false; found = null; Adapter.mem = null; real(); };
+  };
+})();
+
+</script>
+<script>
+const HERO = `<svg viewBox="0 0 440 340" role="img" aria-label="Anak-anak berpetualang di papan ular tangga menuju piala"><circle cx="370" cy="60" r="34" fill="#ffd45e"/><path d="M0 300Q110 230 220 290T440 270V340H0Z" fill="#cdeed8"/>
+${Array.from({ length: 12 }, (_, i) => { const r = Math.floor(i / 4), c = r % 2 ? 3 - i % 4 : i % 4; return `<rect x="${70 + c * 76}" y="${222 - r * 62}" width="72" height="58" rx="12" fill="${['#cfe2ff', '#ffe0bd', '#e6d4ff', '#c9efd8'][(i) % 4]}"/><text x="${82 + c * 76}" y="${242 - r * 62}" font-size="15" font-weight="800" fill="#25304a">${i + 1}</text>`; }).join('')}
+<g stroke="#a4682a" stroke-width="6"><path d="M128 262L176 138M154 270L202 146M135 244l26 8M145 219l26 8M155 194l26 8M165 169l26 8"/></g><path d="M330 120C260 140 360 190 292 250" fill="none" stroke="#4a9d55" stroke-width="13" stroke-linecap="round"/><circle cx="330" cy="120" r="13" fill="#2f7a3b"/><circle cx="326" cy="117" r="3" fill="#fff"/><circle cx="335" cy="117" r="3" fill="#fff"/>
+<g><circle cx="44" cy="226" r="18" fill="#f2bd94"/><path d="M26 222q18-30 36 0z" fill="#3a2c28"/><rect x="28" y="244" width="32" height="42" rx="12" fill="#e2761b"/><circle cx="400" cy="196" r="18" fill="#c98a62"/><path d="M382 194q18-32 36 0v10l-6-12h-24l-6 12z" fill="#25304a"/><rect x="384" y="214" width="32" height="42" rx="12" fill="#8250c4"/></g>
+<text x="250" y="90" font-size="46">🏆</text><text x="20" y="70" font-size="36">📚</text><text x="120" y="50" font-size="30">✏️</text></svg>`;
+
+const Pages = {
+  home() {
+    const feat = [['🎯', 'Double Mission', 'Setiap petak: Think (pahami) dan Action (praktikkan).'], ['👥', 'Collaborative Mode', 'Main sendiri atau berkelompok.'], ['🪜', 'Multi-Level Mission', 'Empat zona, dari mudah ke menantang.'], ['📝', 'Asesmen & Monitoring', 'Rubrik 4 aspek, umpan balik, analisis, laporan.'], ['📍', 'Local Mission', 'Guru membuat misi dari lingkungan dan budaya setempat.']];
+    return `<div class="wrap"><section class="hero"><div><h1>EDU KARYA</h1><h2>20 Tiles Learning Mission Adventure</h2><p style="font-size:20px"><b>“Play, Think, Create, and Collaborate.”</b></p><p>Media belajar ular tangga digital untuk SD kelas 4, 5, dan 6: PPKn, Matematika, Bahasa Indonesia, dan IPAS, dengan 240 pasang misi.</p><div class="row"><a class="btn" href="#guru-dash">👩‍🏫 Masuk sebagai Guru</a><a class="btn" style="background:var(--mat)" href="#siswa">🧒 Masuk sebagai Siswa</a><a class="btn" style="background:var(--ipas)" href="#petunjuk">❓ Petunjuk Permainan</a></div></div><div>${HERO}</div></section>
+    <div class="row">${Object.entries(SUBJECTS).map(([k, [n, i]]) => `<span class="tag subtag ${k}">${i} ${n}</span>`).join('')}</div><h2>Keunggulan media</h2><div class="grid">${feat.map(([i, t, d]) => `<div class="card"><div style="font-size:30px">${i}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+    <p class="mut">${window.EK_ONLINE ? 'Mode online: data tersimpan di server sekolah Anda.' : 'Data tersimpan di perangkat ini saja (belum tersinkron antar-perangkat).'} Pakai nama panggilan siswa; jangan memasukkan data sensitif.</p></div>`;
+  },
+  petunjuk() {
+    return `<div class="wrap"><div class="card"><h2>Petunjuk Permainan</h2><h3>Untuk siswa</h3><ol><li>Masukkan kode kelas, pilih namamu, lalu isi kode sesi.</li><li>Tekan <b>Lempar dadu</b> saat giliranmu. Pion bergerak sendiri.</li><li>Pangkal tangga membuatmu naik; kepala ular membuatmu turun.</li><li>Kerjakan <b>Think Mission</b>, lalu <b>Action Mission</b>.</li><li>Guru memeriksa jawaban uraian dan tantangan. Petak terakhir adalah 20.</li></ol>
+    <h3>Untuk guru</h3><ol><li>Buat PIN guru saat pertama kali, lalu buat kelas dan tambahkan siswa.</li><li>Di Kelola Permainan, pilih mapel lalu buat kode sesi.</li><li>Buka papan bersama di proyektor, atau minta pemain masuk di tab lain pada perangkat yang sama.</li><li>Pantau, nilai dengan rubrik, lalu lihat analisis dan unduh laporan.</li></ol><h3>Poin</h3><p>Think 10, Action 15, bonus partisipasi maksimal 5 (dapat diubah guru). Yang tercepat tidak otomatis terbaik.</p><p>Kartu: Think 🧠 di setiap petak, ditambah Action 🏃, Creative 🎨, Team 👥, atau Surprise 🎁.</p></div></div>`;
+  }
+};
+const App = {
+  go(h) { if (location.hash === '#' + h) this.render(); else location.hash = h; },
+  route() { const h = location.hash.slice(1) || 'home', i = h.indexOf('-'); return i < 0 ? [h, ''] : [h.slice(0, i), h.slice(i + 1)]; },
+  render() {
+    Store.load();
+    if (!Store.data) Store.data = emptyData();
+    const [r, sub] = this.route(), auth = Session.get();
+    let body, who = '';
+    if (r === 'guru') body = auth?.role === 'guru' ? Guru.render(sub) : Guru.login();
+    else if (r === 'papan') { const s = Game.session(sub); body = (auth?.role === 'guru' || auth?.sid === sub) && s ? `<div class="wrap"><p><a href="#guru-main">🔒 Kembali ke portal guru (perlu PIN)</a></p>${Game.screen(s)}</div>` : Guru.login(); }
+    else if (r === 'siswa') body = Siswa.render(sub);
+    else body = (Pages[r] || Pages.home)();
+    if (auth) who = `<span>${auth.role === 'guru' ? 'Guru: ' + esc(Store.data.teacher.name) : auth.role === 'papan' ? 'Papan bersama' : 'Siswa'}</span><button class="sm sec" data-act="logout">Keluar</button>`;
+    const active = document.activeElement, key = active?.dataset?.draft, pos = active?.selectionStart, y = scrollY;
+    $('#app').innerHTML = `<header class="top"><a class="brand" href="#home"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#4b55c4"/><path d="M6 27h8v-7h7v-7h7V6" stroke="#ffd45e" stroke-width="4" fill="none"/></svg>EDU KARYA</a><div class="row">${who}</div></header>${body}`;
+    UI.restore();
+    if (key) { const el = document.querySelector(`[data-draft="${key}"]`); el?.focus({ preventScroll: true }); try { el.setSelectionRange(pos, pos); } catch (e) {} }
+    scrollTo(0, y); this.tick();
+  },
+  tick() {
+    const late = s => s.status === 'berjalan' && !s.current && !Game.remaining(s);
+    if (!Game.busy && Store.data.sessions.some(late)) { Store.update(d => d.sessions.filter(late).forEach(s => Game.end(s))); UI.toast('⏰ Waktu habis, sesi diakhiri.'); return this.render(); }
+    const f = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+    document.querySelectorAll('[data-until]').forEach(e => { const s = Game.session(e.dataset.until); if (s) e.textContent = s.status === 'selesai' ? 'selesai' : f(Game.remaining(s)); });
+    document.querySelectorAll('[data-since]').forEach(e => e.textContent = f(Date.now() - e.dataset.since));
+  }
+};
+ACT.logout = () => { Session.set(null); Siswa.cls = null; UI.clear(''); UI.close(); App.go('home'); };
+addEventListener('hashchange', () => { UI.close(); App.render(); scrollTo(0, 0); });
+Adapter.subscribe(() => {
+  const before = new Set(Store.data.sessions.flatMap(s => s.records.filter(r => Game.pending(r)).map(r => r.id)));
+  Store.load();
+  if (Session.get()?.role === 'guru' && Store.data.sessions.some(s => s.records.some(r => Game.pending(r) && !before.has(r.id)))) UI.toast('🔔 Ada kiriman baru yang menunggu penilaian.');
+  if (!Game.busy) App.render();
+});
+setInterval(() => App.tick(), 1000);
+window.EK_wrapLogout?.();
+Store.load(); if (!Adapter.load()) Adapter.save(Store.data);
+// data lama dari versi sebelumnya belum punya PIN: guru akan diminta membuatnya
+App.render();
+
+</script>
+</body>
+</html>
